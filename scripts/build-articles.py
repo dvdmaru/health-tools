@@ -270,8 +270,16 @@ REPORT_CSS = """
 .result-columns { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
 .result-columns > * { padding:8px; text-align:start; overflow-wrap:anywhere; font:inherit; color:var(--fg); }
 .result-columns span,.result-columns strong { display:block; }
-.result-columns button { cursor:pointer; background:var(--surface); border:1px solid var(--line-2); border-radius:var(--radius-sm); }
-.result-columns .correct { background:var(--accent-soft); outline:2px solid var(--accent); outline-offset:-2px; }
+.liver-rows > * { display:grid; grid-template-columns:minmax(0,1.8fr) 1fr 1fr; gap:4px; width:100%;
+  box-sizing:border-box; align-items:center; padding:8px; text-align:start; color:var(--fg); font:inherit; }
+.liver-rows > button { min-height:44px; margin-bottom:4px; }
+.liver-rows .liver-head { font-size:.9em; color:var(--fg-soft); }
+.liver-original input, .liver-original textarea { display:block; width:100%; max-width:40em;
+  box-sizing:border-box; padding:8px; margin:4px 0 10px; border:1px solid var(--line-2);
+  color:var(--fg); background:var(--surface); font:inherit; }
+.liver-original button { padding:8px 12px; cursor:pointer; font:inherit; }
+.liver-rows button,.result-columns button { cursor:pointer; background:var(--surface); border:1px solid var(--line-2); border-radius:var(--radius-sm); }
+.liver-rows .correct,.result-columns .correct { background:var(--accent-soft); outline:2px solid var(--accent); outline-offset:-2px; }
 .result-feedback:empty { margin:0; }
 .alt-result-guide details { margin-block:12px; }
 .alt-result-guide summary { padding-block:6px; cursor:pointer; font-weight:600; }
@@ -328,7 +336,8 @@ def render_report_search():
                    "異常註記": "異常註記（虛構）"}.get(label, label)
         cells.append(f"<div><dt>{html_lib.escape(heading)}</dt><dd>{html_lib.escape(value)}</dd></div>")
     template = (ROOT / "templates/report-search.html").read_text(encoding="utf-8")
-    return (template.replace("{{search_items}}", "".join(items))
+    return (template.replace("{{original_item_script}}", (ROOT / "templates/original-item-form.js").read_text(encoding="utf-8"))
+            .replace("{{search_items}}", "".join(items))
             .replace("{{miss_example}}", "".join(cells))
             .replace("{{lipid_rows}}", render_lipid_rows(entries))
             .replace("{{home_title}}", html_lib.escape(SITE["home_title"])))
@@ -337,13 +346,19 @@ def render_report_search():
 def render_reading_row(row, sources):
     esc = html_lib.escape
     row_id = esc(row["id"])
+    fields = {name: (f"{row_id}-field-{i}", esc(text))
+              for i, (name, text, _) in enumerate(row["fields"], 1)}
     cells, notes = [], []
     for index, (label, value, explanation) in enumerate(row["fields"]):
         field_id = f"{row_id}-field-{index + 1}"
         cells.append(f'<a href="#{field_id}"><span>{esc(label)}</span><strong>{esc(value)}</strong></a>')
-        if row_id == "read-alt" and label == "檢驗結果":
-            fields = {name: (f"{row_id}-field-{i}", esc(text))
-                      for i, (name, text, _) in enumerate(row["fields"], 1)}
+        if row_id == "read-alt" and label == "檢查項目":
+            result_id, result = fields["檢驗結果"]
+            guide = (ROOT / "templates/liver-row-guide.html").read_text(encoding="utf-8")
+            notes.append(guide.replace("{{field_id}}", field_id).replace("{{name}}", esc(value))
+                         .replace("{{result_id}}", result_id).replace("{{result}}", result)
+                         .replace("{{unit}}", fields["單位"][1]).replace("{{explanation}}", esc(explanation)))
+        elif row_id == "read-alt" and label == "檢驗結果":
             reference_id, reference = fields["院所參考範圍"]
             guide = (ROOT / "templates/alt-current-result.html").read_text(encoding="utf-8")
             notes.append(guide.replace("{{field_id}}", field_id).replace("{{result}}", esc(value))
@@ -407,7 +422,8 @@ def render_adult_report():
             .replace("{{practice_rows}}", "".join(rendered))
             .replace("{{other_reading_rows}}", "".join(render_reading_row(row, sources) for row in by_id.values())))
     script = (ROOT / "templates/report-fields.js").read_text(encoding="utf-8")
-    body += f"<script>{script}</script>"
+    original_item_script = (ROOT / "templates/original-item-form.js").read_text(encoding="utf-8")
+    body += f"<script>{script}\n{original_item_script}</script>"
     url = BASE + REPORT_PATH
     jsonld = hl.graph_ld([hl.org_node(), hl.website_node(),
                           hl.breadcrumb_node([("首頁", BASE + "/"), (REPORT_TITLE, url)])])
