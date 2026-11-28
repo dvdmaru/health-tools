@@ -1,0 +1,28 @@
+<div class="reading-note alt-result-guide" id="{{field_id}}" data-correct="alt">
+  <h4>GOT 和 GPT 排在一起，我要看哪一列？</h4>
+  <p>這兩列是虛構的教學範例。<strong>請找出 ALT 的本次結果。</strong></p>
+  <p class="result-prompt" hidden>點選你找到的那一列。</p>
+  <div class="liver-rows">
+    <div class="liver-head"><span>檢查項目</span><span>本次結果</span><span>單位</span></div>
+    <div data-answer="ast"><strong>GOT（AST）</strong><span>36</span><span>{{unit}}</span></div>
+    <div data-answer="alt"><strong>{{name}}</strong><span>{{result}}</span><span>{{unit}}</span></div>
+  </div>
+  <p class="result-feedback" role="status"></p>
+  <template data-for="ast">你選到 GOT（AST）了。看看兩個名稱的括號，找出寫著 ALT 的那一列，再選一次。</template>
+  <template data-for="alt">選對了。沿著 {{name}} 這一列讀，本次結果是 {{result}} {{unit}}。{{explanation}}</template>
+  <noscript><p>{{explanation}} 這份虛構範例的 {{name}} 本次結果是 {{result}} {{unit}}。</p></noscript>
+  <a class="result-next" href="#{{result_id}}">接著練習「哪一欄是我這次的結果？」</a>
+  <details>
+    <summary>我的報告只寫「肝功能」</summary>
+    <p>先看「肝功能」標題下方的各列，找完整檢驗名稱或括號裡的縮寫。如果仍找不到，可以保留報告上的原文，回診時請院所確認。</p>
+    <form class="liver-original" data-original-form autocomplete="off" hidden>
+      <label for="liver-original">報告上的項目原文（可修改）</label>
+      <input type="text" id="liver-original" value="肝功能" maxlength="100" required>
+      <label for="liver-question">我想問的問題（可修改）</label>
+      <textarea id="liver-question" rows="2" maxlength="500" required>這段原文指的是哪些檢驗項目？</textarea>
+      <button type="submit">把原文和問題帶到回診工作表</button>
+      <p role="status"></p>
+    </form>
+    <noscript><p>可以抄下報告原文，回診時問「這段原文指的是哪些檢驗項目？」</p></noscript>
+  </details>
+</div>

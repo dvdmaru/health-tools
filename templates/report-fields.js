@@ -52,24 +52,25 @@ for (const link of document.querySelectorAll('.guide-options a[href^="#"], .resu
   });
 }
 
-const resultGuide = document.querySelector('.alt-result-guide');
-const nextField = resultGuide.querySelector('.result-next');
-nextField.hidden = true;
-resultGuide.querySelector('.result-prompt').hidden = false;
-for (const cell of resultGuide.querySelectorAll('[data-answer]')) {
-  const answer = cell.dataset.answer;
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.append(...cell.childNodes);
-  cell.replaceWith(button);
-  button.addEventListener('click', () => {
-    resultGuide.querySelector('.correct')?.classList.remove('correct');
-    const correct = answer === 'current';
-    button.classList.toggle('correct', correct);
-    const message = resultGuide.querySelector('template[data-for="' + answer + '"]');
-    resultGuide.querySelector('.result-feedback').textContent = message.content.textContent;
-    nextField.hidden = !correct;
-  });
+for (const resultGuide of document.querySelectorAll('[data-correct]')) {
+  const nextField = resultGuide.querySelector('.result-next');
+  nextField.hidden = true;
+  resultGuide.querySelector('.result-prompt').hidden = false;
+  for (const cell of resultGuide.querySelectorAll('[data-answer]')) {
+    const answer = cell.dataset.answer;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(...cell.childNodes);
+    cell.replaceWith(button);
+    button.addEventListener('click', () => {
+      resultGuide.querySelector('.correct')?.classList.remove('correct');
+      const correct = answer === resultGuide.dataset.correct;
+      button.classList.toggle('correct', correct);
+      const message = resultGuide.querySelector('template[data-for="' + answer + '"]');
+      resultGuide.querySelector('.result-feedback').textContent = message.content.textContent;
+      nextField.hidden = !correct;
+    });
+  }
 }
 
 for (const handoff of document.querySelectorAll('.report-handoff')) {
