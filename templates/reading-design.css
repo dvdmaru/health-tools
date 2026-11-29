@@ -69,7 +69,14 @@
   .paste-help summary { width:fit-content; cursor:pointer; padding:4px 0; }
   .has-query .reader-status { padding:10px 0; font-weight:700; }
   .report-entry .reader-results { padding:0; list-style:none; }
-  .reader-results li:not([hidden]) a { display:block; padding:9px 14px; background:white; border-left:3px solid var(--accent); }
+  .reader-results li:not([hidden]) > a { display:block; padding:9px 14px; background:white; border-left:3px solid var(--accent); }
+  .search-meaning { padding:0 14px; background:var(--surface); border-inline-start:3px solid var(--accent); }
+  .search-meaning summary { padding:10px 0; font-weight:700; cursor:pointer; }
+  .meaning-name { margin-inline-start:.6em; color:var(--fg-soft); font-size:.88em; }
+  .search-meaning p { max-width:42em; margin:0 0 12px; }
+  .search-meaning h3 { margin:14px 0 3px; font-size:1em; }
+  .meaning-links { display:flex; flex-wrap:wrap; gap:0 18px; padding:5px 0 10px; border-top:1px solid var(--line); }
+  .meaning-links a { padding:7px 0; }
   .reader-paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:22px 0 30px; }
   .reader-paths > section { padding:21px clamp(16px,2vw,28px); background:var(--surface); border:1px solid var(--line);
     border-top:3px solid var(--accent); border-radius:3px 3px 12px 12px; }
