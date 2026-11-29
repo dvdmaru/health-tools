@@ -355,6 +355,12 @@ def render_report_search():
     for entry in entries:
         names = "|".join([entry["label"], *entry["aliases"]])
         guide = render_search_meaning(entry["meaning"]) if "meaning" in entry else ""
+        if key := entry.get("plain_id"):
+            plain = hl.PLAIN_GUIDES[key]
+            names = "|".join([names, entry["label"].split("（")[0], *plain["aliases"]])
+            guide = (f'<details class="search-meaning" data-plain="{key}"><summary>這一項在看什麼？'
+                     f'<span class="meaning-name">{html_lib.escape(entry["label"])}</span></summary>'
+                     f'{hl.plain_guide_content(key, on_home=True)}</details>')
         items.append(f'<li data-names="{html_lib.escape(names)}"><a href="{html_lib.escape(entry["href"])}">'
                      f'{html_lib.escape(entry["label"])}</a>{guide}</li>')
     examples = json.loads((ROOT / "data/report-reading-examples.json").read_text(encoding="utf-8"))
@@ -480,7 +486,7 @@ def render_home(articles):
     jsonld = hl.graph_ld([hl.org_node(), hl.website_node(),
                           hl.faq_node(HOME_FAQ, f"{BASE}/")])
     return hl.page_shell(SITE["home_title"], SITE["website_desc"], f"{BASE}/",
-                         jsonld, body, "home", extra_css=INDEX_CSS + LIPID_GUIDE_CSS)
+                         jsonld, body, "home", extra_css=INDEX_CSS + LIPID_GUIDE_CSS + hl.PLAIN_GUIDE_CSS)
 
 
 def render_articles_index(articles):

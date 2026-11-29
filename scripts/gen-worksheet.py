@@ -452,6 +452,9 @@ def render_block(block: dict, mf: dict) -> str:
         guide_anchor = "".join(
             f'<span class="guide-anchor" id="first-report-{key}" data-question="{esc(item["question"])}"></span>'
             for key, item in hl.FIRST_REPORT_ITEMS.items() if item["worksheet_id"] == item_id)
+        if guide := hl.PLAIN_GUIDES.get(ind["id"]):
+            guide_anchor += (f'<span class="guide-anchor" id="first-report-{ind["id"]}-meaning" '
+                             f'data-question="{esc(guide["question"])}"></span>')
         if item_id == "ws-hba1c-fpg":
             guide_anchor += (f'<span class="guide-anchor" id="first-report-fpg-meaning" '
                              f'data-question="{esc(hl.FPG_MEANING_QUESTION)}"></span>')
