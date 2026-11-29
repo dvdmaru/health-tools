@@ -504,6 +504,15 @@ class TestWorksheetBlocks(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertEqual(1, item.count('<div class="ws-question">我想問的問題</div>'))
 
+    def test_glucose_pair_has_one_shared_question_for_two_existing_choices(self):
+        section = re.search(r'<section id="first-report-glucose-pair".*?</section>', self.html, re.S)
+        self.assertIsNotNone(section)
+        items = re.search(r'data-items="([^"]+)"', section[0])[1].split()
+        self.assertCountEqual(items, ["ws-hba1c-fpg", "ws-hba1c-hba1c"])
+        self.assertEqual(section[0].count('class="ws-question"'), 1)
+        for item in items:
+            self.assertIn(f'<input type="checkbox" value="{item}">', self.html)
+
     def test_required_five_indicator_topics_present(self):
         """題目點名的五個指標主題（糖化血色素／血壓／血脂／尿酸／BMI 與腰圍）都要有
         對應區塊。用主題關鍵字比對區塊標題，不假設 slug 拼法。"""

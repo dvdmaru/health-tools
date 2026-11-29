@@ -510,7 +510,17 @@ def row_data_attrs(r: dict) -> str:
 
 # ---------- 圖表 CSS（色票＝M3 定調頁；深淺色兩套，不載外部函式庫） ----------
 
+GLUCOSE_PAIR_CSS = """
+.glucose-pair table { width:100%; border-collapse:collapse; margin-block:1em; }
+.glucose-pair th, .glucose-pair td { padding:.4em; text-align:start; border-bottom:1px solid var(--line); }
+.glucose-pair caption { text-align:start; font-weight:600; }
+.pair-quiz fieldset { margin:.8em 0; border:1px solid var(--line); min-width:0; }
+.pair-quiz button[aria-pressed="true"] { outline:2px solid currentColor; outline-offset:2px; font-weight:700; }
+.pair-quiz [role=status]:empty { margin:0; }
+"""
+
 CHART_CSS = """
+
 :root{
   --c-ada:#2a78d6; --c-who:#eb6834; --c-hpa:#1baf7a; --c-daroc:#eda100;
   --c-other:#8c8c8c; --ink-on-fill:#101418; --wash:.22;
@@ -1455,6 +1465,9 @@ def render_page(meta: dict, h1: str, sections: list, crit: list, hist: list,
                     name = esc(hl.PLAIN_GUIDES[key]["name"])
                     blocks.append(f'<details class="search-meaning" id="plain-{key}"><summary>'
                                   f'{name}：這一項在看什麼？</summary>{hl.plain_guide_content(key)}</details>')
+                if slug == "hba1c" and {"fpg", "hba1c"}.issubset(ids):
+                    pair = (hl.ROOT / "templates/glucose-pair.html").read_text(encoding="utf-8")
+                    blocks.append(pair.replace("{{question}}", esc(hl.GLUCOSE_PAIR_QUESTION)))
             blocks.extend(f"<p>{esc(p)}</p>" for p in paras)
             if i == 0 and slug == "creatinine-egfr":
                 blocks.append(render_egfr_form_versions(mf))
@@ -1515,6 +1528,7 @@ def render_page(meta: dict, h1: str, sections: list, crit: list, hist: list,
 
     return hl.page_shell(title, desc, url, jsonld, body, "indicators",
                          extra_css=CHART_CSS + VALUE_LOCATOR_CSS + (hl.PLAIN_GUIDE_CSS if plain_ids else "")
+                         + (GLUCOSE_PAIR_CSS if slug == "hba1c" else "")
                          + (ERRATA_CSS if errata else "")
                          + (EGFR_FORM_CSS if slug == "creatinine-egfr" else ""))
 

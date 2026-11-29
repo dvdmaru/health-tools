@@ -9,8 +9,18 @@
   const status = picker.querySelector('[role=status]');
   const blocks = document.querySelectorAll('.ws-block');
 
+  const pair = document.getElementById('first-report-glucose-pair');
+  const pairIds = pair.dataset.items.split(' ');
+  let pairHandoff = false;
+
   function update() {
     const selected = new Set(choices.filter(choice => choice.checked).map(choice => choice.value));
+    const showPair = pairHandoff && pairIds.every(id => selected.has(id));
+    pair.hidden = !showPair;
+    for (const id of pairIds) {
+      const question = document.getElementById(id)?.querySelector('.ws-question');
+      if (question) question.hidden = showPair;
+    }
     sampling.classList.toggle('ws-print-omit', !samplingChoice.checked);
     for (const block of blocks) {
       let count = 0;
@@ -47,10 +57,12 @@
     const [, anchorId, token] = match;
     const anchor = document.getElementById(anchorId);
     if (!anchor?.matches('.guide-anchor')) return;
-    const item = anchor.closest('.ws-indicator');
-    const choice = choices.find(input => input.value === item.id);
+    pairHandoff = anchor === pair;
+    const item = pairHandoff ? pair : anchor.closest('.ws-indicator');
+    const itemIds = pairHandoff ? pairIds : [item.id];
+    const choice = choices.find(input => input.value === itemIds[0]);
     if (!choice) return;
-    for (const input of choices) input.checked = input === choice;
+    for (const input of choices) input.checked = itemIds.includes(input.value);
     const box = item.querySelector('.ws-question');
     let editor = box.querySelector('textarea');
     if (editor && editor.dataset.handoff === location.hash) {
@@ -97,6 +109,7 @@
 
   function includeLinkedQuestion() {
     if (location.hash !== '#' + sampling.id || !samplingChoice.disabled) return;
+    pairHandoff = false;
     samplingChoice.disabled = false;
     samplingChoice.checked = true;
     samplingChoice.parentElement.hidden = false;
@@ -113,6 +126,7 @@
     document.querySelector('main').classList.toggle('ws-original-only', active);
     originalSheet.hidden = !active;
     if (!active) return;
+    pairHandoff = false;
     originalSheet.classList.toggle('ws-advice', advice);
     originalSheet.querySelector('.original-content h2').textContent = advice ? '院所建議原文' : '報告上的項目原文';
     // 原文直接印在獨立提問格，不送入已收錄指標的搜尋或配對。

@@ -373,6 +373,7 @@ def render_report_search():
     template = (ROOT / "templates/report-search.html").read_text(encoding="utf-8")
     return (template.replace("{{original_item_script}}", (ROOT / "templates/original-item-form.js").read_text(encoding="utf-8"))
             .replace("{{handoff_script}}", (ROOT / "templates/report-handoff.js").read_text(encoding="utf-8"))
+            .replace("{{glucose_pair_link}}", hl.GLUCOSE_PAIR_LINK)
             .replace("{{fpg_question}}", html_lib.escape(hl.FPG_MEANING_QUESTION))
             .replace("{{dipstick_question}}", html_lib.escape(hl.DIPSTICK_MEANING_QUESTION))
             .replace("{{search_items}}", "".join(items))

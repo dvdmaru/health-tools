@@ -47,6 +47,8 @@ def plain_guide_content(key, *, on_home=False):
     source = f'<a href="{esc(guide["source"])}">衛教資料來源</a>'
     for label, url in guide.get("more_sources", {}).items():
         source += f'<a href="{esc(url)}">{esc(label)}</a>'
+    if key == "hba1c":
+        source += GLUCOSE_PAIR_LINK
     if on_home:
         source = (f'<a href="/indicators/{guide["page"]}/#plain-{key}">到指標頁看 {name}</a>' + source)
     return (
@@ -67,6 +69,8 @@ PUBLISHED = SITE.get("published", False) is True
 # ---------- GA4（config/site.json 的 ga_id 為空 → 不輸出 tag） ----------
 
 # 讀報告範例及工作表共用同一組提問與目的項目。
+GLUCOSE_PAIR_QUESTION = "我的空腹血糖和糖化血色素，放在一起要怎麼看？"
+GLUCOSE_PAIR_LINK = '<a href="/indicators/hba1c/#glucose-pair">我的報告兩項都有，這兩行要怎麼一起看？</a>'
 FPG_MEANING_QUESTION = "我這次的空腹血糖需要再驗一次嗎？"
 DIPSTICK_MEANING_QUESTION = "我的尿蛋白試紙結果有加號，需要再驗一次嗎？"
 ALT_DATE_QUESTION = "這個日期指的是哪一天？哪一欄對應我這次抽血？"
