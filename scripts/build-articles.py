@@ -70,6 +70,12 @@ INDEX_CSS = """
 .report-entry label { display:block; margin:0 0 6px; font-weight:700; }
 .report-entry input { box-sizing:border-box; width:100%; padding:12px 14px; border:1px solid var(--line-2);
   border-radius:var(--radius-sm); background:var(--bg); color:var(--fg); font:inherit; }
+.urine-search { padding:16px; margin:12px 0; background:var(--surface); border-inline-start:3px solid var(--accent); }
+.urine-search h2 { margin:0; font-size:1.15rem; }
+.urine-search h3 { margin:14px 0 4px; font-size:1rem; }
+.urine-search p { max-width:42em; margin:8px 0; }
+.urine-search textarea { display:block; box-sizing:border-box; width:100%; max-width:42em; padding:8px; font:inherit; }
+.urine-search button { margin-top:8px; padding:8px 14px; font:inherit; cursor:pointer; }
 .glucose-guide { margin:12px 0; padding:12px; border:1px solid var(--accent-line); border-radius:var(--radius-sm); }
 .glucose-guide h2 { margin:0; font-size:1.1rem; }
 .glucose-guide p { margin:8px 0; }
@@ -360,6 +366,8 @@ def render_report_search():
         cells.append(f"<div><dt>{html_lib.escape(heading)}</dt><dd>{html_lib.escape(value)}</dd></div>")
     template = (ROOT / "templates/report-search.html").read_text(encoding="utf-8")
     return (template.replace("{{original_item_script}}", (ROOT / "templates/original-item-form.js").read_text(encoding="utf-8"))
+            .replace("{{handoff_script}}", (ROOT / "templates/report-handoff.js").read_text(encoding="utf-8"))
+            .replace("{{dipstick_question}}", html_lib.escape(hl.DIPSTICK_MEANING_QUESTION))
             .replace("{{search_items}}", "".join(items))
             .replace("{{miss_example}}", "".join(cells))
             .replace("{{lipid_rows}}", render_lipid_rows(entries))
@@ -447,7 +455,8 @@ def render_adult_report():
             .replace("{{other_reading_rows}}", "".join(render_reading_row(row, sources) for row in by_id.values())))
     script = (ROOT / "templates/report-fields.js").read_text(encoding="utf-8")
     original_item_script = (ROOT / "templates/original-item-form.js").read_text(encoding="utf-8")
-    body += f"<script>{script}\n{original_item_script}</script>"
+    handoff_script = (ROOT / "templates/report-handoff.js").read_text(encoding="utf-8")
+    body += f"<script>{script}\n{handoff_script}\n{original_item_script}</script>"
     url = BASE + REPORT_PATH
     jsonld = hl.graph_ld([hl.org_node(), hl.website_node(),
                           hl.breadcrumb_node([("首頁", BASE + "/"), (REPORT_TITLE, url)])])

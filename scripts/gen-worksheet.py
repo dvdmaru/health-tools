@@ -452,6 +452,9 @@ def render_block(block: dict, mf: dict) -> str:
         guide_anchor = "".join(
             f'<span class="guide-anchor" id="first-report-{key}" data-question="{esc(item["question"])}"></span>'
             for key, item in hl.FIRST_REPORT_ITEMS.items() if item["worksheet_id"] == item_id)
+        if item_id == hl.FIRST_REPORT_ITEMS["urine-protein"]["worksheet_id"]:
+            guide_anchor += (f'<span class="guide-anchor" id="first-report-dipstick-meaning" '
+                             f'data-question="{esc(hl.DIPSTICK_MEANING_QUESTION)}"></span>')
         if block["slug"] == "ast-alt" and ind["id"] in ("ast", "alt"):
             name = esc(ind["label"])
             guide_anchor += (f'<span class="guide-anchor" id="first-report-{ind["id"]}-meaning" '
