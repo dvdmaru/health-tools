@@ -38,6 +38,36 @@
           </form>
         </details>
       </section>
+      <section id="urine-choice" class="urine-search" aria-labelledby="urine-choice-title" hidden>
+        <h2 id="urine-choice-title">你的報告怎麼寫尿蛋白？</h2>
+        <p>先看同一列的項目名稱，再看結果和單位。</p>
+        <div class="meaning-links">
+          <a href="/adult-report/#read-urine-protein-field-2">結果寫加號（＋）｜對照虛構範例的「檢驗結果」</a>
+          <a href="/articles/urine-protein-units/">項目寫 UACR，單位是 mg/g｜讀懂這個比值</a>
+        </div>
+        <p>如果項目寫「蛋白質」、單位是 mg/dL，請保留原單位。上面的指南也有說明 mg/dL 和 mg/g 的差別。</p>
+      </section>
+      <section id="dipstick-meaning" class="urine-search" aria-labelledby="dipstick-title" hidden>
+        <h2 id="dipstick-title">尿蛋白（試紙）｜這一項在看什麼？</h2>
+        <p>腎臟過濾血液時，會把大部分蛋白質留在血液裡，所以尿液裡通常只有很少的蛋白質。這項檢查用試紙看看這次尿裡的蛋白質會不會偏多。</p>
+        <h3>檢驗結果寫「＋」，是什麼意思？</h3>
+        <p>如果院所用加號記錄試紙結果，「＋」表示這次尿裡的蛋白質達到這支試紙標成一個加號的程度。先看自己報告的圖例，對照院所怎麼標示。加號本身不能換算成 mg/g。</p>
+        <h3>一次加號，就能確定有腎臟病嗎？</h3>
+        <p>單靠這一次還不能確定。像是劇烈運動後，尿裡的蛋白質也可能暫時變多。光看加號，分不出這次是什麼原因。醫師可能會再驗一次，看看蛋白質是不是持續偏多。</p>
+        <div class="meaning-links">
+          <a href="/adult-report/#read-urine-protein-field-2">對照虛構範例的「檢驗結果」</a>
+          <a href="https://medlineplus.gov/lab-tests/protein-in-urine/">美國國家醫學圖書館的尿蛋白說明（英文）</a>
+        </div>
+        <div class="report-handoff">
+          <div class="question-editor" hidden>
+            <label for="dipstick-question">我想問的問題（可修改）</label>
+            <textarea id="dipstick-question" rows="2" required maxlength="500" autocomplete="off">{{dipstick_question}}</textarea>
+            <button type="button">帶到回診工作表，只勾選尿蛋白（試紙）</button>
+            <p role="status"></p>
+          </div>
+          <a class="worksheet-link" href="/worksheet/#first-report-dipstick-meaning">開啟尿蛋白（試紙）回診提問格</a>
+        </div>
+      </section>
       <section class="glucose-guide" aria-labelledby="glucose-guide-title">
         <h2 id="glucose-guide-title">我的報告是哪一種血糖檢查？</h2>
         <p>你那一列完整寫了什麼？</p>
@@ -99,6 +129,7 @@
 </section>
 <script>
 {{original_item_script}}
+{{handoff_script}}
 (() => {
   const panel = document.getElementById('report-search');
   const input = panel.querySelector('input');
@@ -118,6 +149,8 @@
     previousName = original.value;
   }
   original.addEventListener('input', syncQuestion);
+  const urineChoice = panel.querySelector('#urine-choice');
+  const dipstickMeaning = panel.querySelector('#dipstick-meaning');
   const glucoseGuide = panel.querySelector('.glucose-guide');
   const normalize = text => text.normalize('NFKC').toLowerCase();
   const terms = text => normalize(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -188,13 +221,16 @@
     const lineKind = showReportLine(input.value);
     const tokens = terms(query);
     const joined = tokens.join('');
+    urineChoice.hidden = Boolean(lineKind) || joined !== '尿蛋白';
+    dipstickMeaning.hidden = Boolean(lineKind) || joined !== '尿蛋白試紙';
+    const showUrineGuide = !urineChoice.hidden || !dipstickMeaning.hidden;
     // AST 也出現在 fasting 裡。完整名稱只帶到相符項目，共用名稱則保留選擇。
     const namedGuides = entries.filter(entry => entry.guide && entry.names.includes(joined));
     const exactGuide = namedGuides.length === 1 ? namedGuides[0] : null;
     let count = 0;
     for (const entry of entries) {
       const {item, names, guide} = entry;
-      const matches = !lineKind && joined && (exactGuide ? entry === exactGuide :
+      const matches = !lineKind && !showUrineGuide && joined && (exactGuide ? entry === exactGuide :
         names.some(name => name.includes(joined)) || tokens.every(token => names.some(name => name.includes(token))));
       if (guide) guide.open = Boolean(matches && entry === exactGuide);
       item.hidden = !matches;
@@ -208,7 +244,7 @@
     const incomplete = lineKind === 'liver';
     miss.querySelector('.miss-hint').hidden = incomplete;
     miss.querySelector('.liver-name-help').hidden = !incomplete;
-    miss.hidden = Boolean(lineKind && !incomplete) || !query || count > 0 || !glucoseGuide.hidden || !lipidGuide.hidden;
+    miss.hidden = showUrineGuide || Boolean(lineKind && !incomplete) || !query || count > 0 || !glucoseGuide.hidden || !lipidGuide.hidden;
     if (lastQuery !== input.value) {
       miss.querySelector('details').open = false;
       original.value = miss.hidden ? '' : input.value;
@@ -220,6 +256,7 @@
     results.hidden = !count;
     status.textContent = incomplete ? '這行的項目名稱只寫了「肝功能」。' :
       lineKind ? '名稱和報告相符時，點選標出的文字即可開啟虛構範例。' :
+      !urineChoice.hidden ? '請依報告寫法選一項。' : !dipstickMeaning.hidden ? '找到尿蛋白（試紙）的說明。' :
       !query ? '' : count ? '找到 ' + count + ' 個項目' :
       !glucoseGuide.hidden ? '請依報告上的寫法選擇下方說明。' :
       '找不到符合的項目名稱。';
@@ -235,7 +272,8 @@
   input.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
     const confirm = linePanel.querySelector('a:not([hidden])');
-    const first = confirm || (lipidGuide.hidden ? results.querySelector('li:not([hidden]) a') :
+    const urineLink = panel.querySelector('.urine-search:not([hidden]) a');
+    const first = confirm || urineLink || (lipidGuide.hidden ? results.querySelector('li:not([hidden]) a') :
       lipidGuide.querySelector('details[open] summary') || lipidGuide.querySelector('details:not([hidden]) summary'));
     if (first) {
       event.preventDefault();
