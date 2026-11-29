@@ -7,7 +7,7 @@
   "website_name": "健檢數據誌",
   "website_desc": "每個數字都有出處的健檢指標整理站",
   "home_title": "看懂我的健檢報告",
-  "brand_mark": "@HEALTH",
+  "brand_mark": "健檢數據誌",
   "brand_tag": "健檢指標 · 逐項標註出處",
   "title_suffix": "健檢數據誌",
   "feed_channel_title": "健檢數據誌 — 指標頁與判準整理",
@@ -16,8 +16,9 @@
   "nav": [
     { "label": "首頁", "href": "/", "key": "home" },
     { "label": "報告導覽", "href": "/adult-report/", "key": "adult-report", "requires": "published" },
-    { "label": "指標", "href": "/indicators/", "key": "indicators", "requires": "published" },
-    { "label": "文章", "href": "/articles/", "key": "articles", "requires": "published" }
+    { "label": "指標索引", "href": "/indicators/", "key": "indicators", "requires": "published" },
+    { "label": "閱讀指南", "href": "/articles/", "key": "articles", "requires": "published" },
+    { "label": "回診工作表", "href": "/worksheet/", "key": "worksheet", "requires": "published" }
   ],
   "footer_links": [
     { "label": "指標索引", "href": "/indicators/", "requires": "published" },

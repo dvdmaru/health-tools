@@ -1414,9 +1414,11 @@ def render_page(meta: dict, h1: str, sections: list, crit: list, hist: list,
     desc = (sections[0][1][0] if sections[0][1] else "")[:120]
     multi = len(ids) > 1
 
-    blocks = []
+    shortcuts = [(1, "判準對照"), (4, "回診提問"), (5, "來源與版本")]
+    jump_links = "".join(f'<a href="#read-section-{i}">{label}</a>' for i, label in shortcuts if i < len(sections))
+    blocks = [f'<nav class="indicator-shortcuts" aria-label="跳到本頁段落">{jump_links}</nav>']
     for i, (head, paras) in enumerate(sections):
-        blocks.append(f'<h2 class="sec-h">{esc(head)}</h2>')
+        blocks.append(f'<h2 class="sec-h" id="read-section-{i}">{esc(head)}</h2>')
         if i == 1:                                   # ② 各機構判準並列
             if paras:
                 blocks.append(f"<p>{esc(paras[0])}</p>")

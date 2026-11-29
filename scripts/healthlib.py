@@ -158,7 +158,11 @@ function setTheme(t) {{
   if (!THEMES.includes(t)) t = 'paper';
   document.documentElement.dataset.theme = t;
   try {{ localStorage.setItem('hl-theme', t); }} catch (e) {{}}
-  document.querySelectorAll('.ts-dot').forEach(d => d.classList.toggle('active', d.dataset.theme === t));
+  document.querySelectorAll('.ts-dot').forEach(d => {{
+    const selected = d.dataset.theme === t;
+    d.classList.toggle('active', selected);
+    d.setAttribute('aria-pressed', String(selected));
+  }});
 }}
 (function initTheme() {{
   let t = 'paper';
@@ -253,18 +257,18 @@ def site_header_html(active: str, site: dict = None) -> str:
     for n in site.get("nav", []):
         if not nav_item_visible(n):
             continue
-        cls = ' class="active"' if n.get("key") == active else ""
+        cls = ' class="active" aria-current="page"' if n.get("key") == active else ""
         parts.append(f'<a href="{n["href"]}"{cls}>{n["label"]}</a>')
     links = "\n      ".join(parts)
     return f"""
   <header class="site-header">
     <div class="brand-block">
-      <a href="/" class="brand-mark">{site["brand_mark"]}</a>
-      <div class="brand-tag">{site["brand_tag"]}</div>
+      <a href="/" class="brand-mark"><span class="brand-symbol" aria-hidden="true"></span>{site["brand_mark"]}</a>
     </div>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="主要導覽">
       {links}
     </nav>
+    {THEME_SWITCH_HTML}
   </header>
 """
 
@@ -453,7 +457,8 @@ ARTICLE_CSS = """
 
 # 單一外部 CSS 檔（組裝順序＝原 inline <style> 順序）
 SHARED_CSS_TEXT = (SHARED_TOKENS_CSS + THEME_SWITCH_CSS + SITE_HEADER_CSS
-                   + DATA_CSS + ARTICLE_CSS)
+                   + DATA_CSS + ARTICLE_CSS
+                   + (ROOT / "templates/reading-design.css").read_text(encoding="utf-8"))
 
 
 def shared_css_href() -> str:
@@ -514,8 +519,7 @@ def page_shell(title: str, desc: str, canonical: str, jsonld: str, body: str,
 {THEME_PRELOAD_JS}
 {f"<style>{extra_css}</style>" if extra_css else ""}
 </head>
-<body>
-{THEME_SWITCH_HTML}
+<body data-view="{html_lib.escape(active)}">
 <div class="container">{site_header_html(active)}
 {body}
 {site_footer_html()}

@@ -1,13 +1,18 @@
 <section class="report-entry" aria-labelledby="reader-heading">
-  <h1 class="pg-h1" id="reader-heading">{{home_title}}</h1>
-  <div class="reader-tools">
-    <div id="report-search">
-      <div id="reader-search-controls" hidden>
-        <label for="report-query">查報告上的中文、英文或縮寫</label>
-        <input type="search" id="report-query" placeholder="例如 GPT、尿蛋白、Creatinine" aria-describedby="report-line-help" autocomplete="off" spellcheck="false" enterkeyhint="search">
-        <p id="report-line-help">貼上報告的一行，幫我找項目名稱。可試貼「GPT（ALT） 48 U/L H」或「尿蛋白（試紙） ＋」（皆為虛構）。只在瀏覽器內找名稱，結果與符號照原文顯示。</p>
+  <div id="report-search">
+    <div class="reader-hero">
+      <div class="hero-copy">
+        <h1 class="pg-h1" id="reader-heading">{{home_title}}</h1>
+        <div id="reader-search-controls" hidden>
+          <label for="report-query">查報告上的中文、英文或縮寫</label>
+          <div class="query-box"><input type="search" id="report-query" placeholder="輸入項目名稱，或貼上報告的一行" aria-describedby="report-line-help" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
+          <div class="query-examples"><span>試著查</span><button type="button">GPT</button><button type="button">尿蛋白</button><button type="button">血糖</button><button type="button">血脂</button></div>
+        </div>
+        <a class="start-reading" href="/adult-report/#first-report">第一次拿到健檢報告，從哪裡看起？ <span aria-hidden="true">→</span></a>
       </div>
-      <p><a href="/adult-report/#first-report">第一次拿到健檢報告，從哪裡看起？</a></p>
+      <img class="hero-photo" src="/assets/report-desk.webp" alt="" width="980" height="653" fetchpriority="high">
+    </div>
+    <details class="paste-help"><summary>怎麼貼上報告的一行？</summary><p id="report-line-help">可試貼「GPT（ALT） 48 U/L H」或「尿蛋白（試紙） ＋」（皆為虛構）。只在瀏覽器內找名稱，結果與符號照原文顯示。</p></details>
       <p class="reader-status" role="status"></p>
       <div id="report-line" hidden>
         <p class="report-line-preview"><span class="line-before"></span><a data-kind="alt" href="/adult-report/#read-alt" aria-label="報告寫的是 GPT 或 ALT，點此開啟虛構範例" hidden><mark></mark></a><a data-kind="dipstick" href="/adult-report/#read-urine-protein-field-2" aria-label="報告寫的是尿蛋白（試紙），點此對照虛構定性範例的檢驗結果欄" hidden><mark></mark></a><span class="line-after"></span></p>
@@ -72,15 +77,25 @@
       </section>
       <ul class="reader-results" hidden>{{search_items}}</ul>
     </div>
-    <section class="reader-symbols" aria-labelledby="symbol-heading">
-      <h2 id="symbol-heading">報告符號怎麼看？</h2>
-      <p><strong>看到紅字、H、L 或箭頭（↑ ↓）？</strong><br>
-        先找自己報告上的圖例，確認院所怎麼說明這個標記，再<a href="/adult-report/#read-alt-field-5">對照 GPT 範例的「異常註記」</a>。</p>
-      <p><a href="/adult-report/#read-urine-protein-field-2">尿蛋白出現加號（＋）？看範例的「檢驗結果」</a></p>
+  <div class="reader-paths">
+    <section class="reader-symbols">
+      <h2>報告符號怎麼看？</h2>
+      <p>看到紅字、H、L 或箭頭，先找自己報告上的圖例。</p>
+      <a href="/adult-report/#read-alt-field-5">對照 GPT 的異常註記</a>
+      <a href="/adult-report/#read-urine-protein-field-2">看尿蛋白加號的檢驗結果</a>
+    </section>
+    <section>
+      <h2>練習讀一整列</h2>
+      <p>用虛構報告對照項目名稱、結果和單位。</p>
+      <a href="/adult-report/#read-alt">肝功能（GPT）範例</a>
+      <a href="/adult-report/#read-urine-protein">尿蛋白（試紙）範例</a>
+    </section>
+    <section>
+      <h2>準備回診問題</h2>
+      <p>勾選想問的項目，把問題和工作表一起列印。</p>
+      <a href="/worksheet/">開啟回診工作表</a>
     </section>
   </div>
-  <p class="reader-links">照著範例報告找　<a href="/adult-report/#read-alt">肝功能（GPT）</a> · <a href="/adult-report/#read-urine-protein">尿蛋白（＋）</a></p>
-  <a href="/indicators/">瀏覽已收錄指標</a> · <a href="/adult-report/">成人健檢報告欄位導覽</a>
 </section>
 <script>
 {{original_item_script}}
@@ -169,6 +184,7 @@
   }
   function update() {
     const query = input.value.trim();
+    panel.classList.toggle('has-query', Boolean(query));
     const lineKind = showReportLine(input.value);
     const tokens = terms(query);
     const joined = tokens.join('');
@@ -202,6 +218,13 @@
       !query ? '' : count ? '找到 ' + count + ' 個項目' :
       !glucoseGuide.hidden ? '請依報告上的寫法選擇下方說明。' :
       '找不到符合的項目名稱。';
+  }
+  for (const button of panel.querySelectorAll('.query-examples button')) {
+    button.addEventListener('click', () => {
+      input.value = button.textContent;
+      update();
+      input.focus();
+    });
   }
   input.addEventListener('input', update);
   input.addEventListener('keydown', event => {
