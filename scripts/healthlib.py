@@ -25,6 +25,41 @@ SITE = json.loads((ROOT / "config" / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["base"]
 PUB = ROOT / "public-health"
 
+PLAIN_GUIDES = json.loads((ROOT / "data/report-plain-guides.json").read_text(encoding="utf-8"))
+
+
+PLAIN_GUIDE_CSS = """
+.search-meaning .report-handoff label { display:block; font-weight:600; }
+.search-meaning textarea { display:block; box-sizing:border-box; width:100%; max-width:42em;
+  margin:6px 0 10px; padding:.6em; border:1px solid var(--line-2); font:inherit; }
+.search-meaning button { padding:.6em 1em; margin-bottom:.75em; font:inherit; cursor:pointer;
+  color:var(--accent-ink); background:var(--accent); border:0; border-radius:var(--radius-sm); }
+.search-meaning[id] { scroll-margin-top:6rem; margin-block:.6em; }
+"""
+
+
+def plain_guide_content(key, *, on_home=False):
+    guide = PLAIN_GUIDES[key]
+    esc = html_lib.escape
+    name = esc(guide["name"])
+    question = esc(guide["question"])
+    worksheet = f'/worksheet/#first-report-{key}-meaning'
+    source = f'<a href="{esc(guide["source"])}">衛教資料來源</a>'
+    for label, url in guide.get("more_sources", {}).items():
+        source += f'<a href="{esc(url)}">{esc(label)}</a>'
+    if on_home:
+        source = (f'<a href="/indicators/{guide["page"]}/#plain-{key}">到指標頁看 {name}</a>' + source)
+    return (
+        f'<p>{esc(guide["purpose"])}</p><h3>拿到報告，先看哪裡？</h3>'
+        f'<p>{esc(guide["reading"])}</p><h3>光看這一項，還不知道什麼？</h3>'
+        f'<p>{esc(guide["limit"])}</p><div class="meaning-links">{source}</div>'
+        f'<div class="report-handoff"><div class="question-editor" hidden>'
+        f'<label for="question-{key}">我想問的問題（可修改）</label>'
+        f'<textarea id="question-{key}" rows="2" maxlength="500" required>{question}</textarea>'
+        f'<button type="button">帶到回診工作表，只勾選這一項</button><p role="status"></p></div>'
+        f'<a class="worksheet-link" href="{worksheet}">開啟 {name} 回診提問格</a></div>')
+
+
 # 公開開關（M0 dormant wiring）：翻開關前，帶 requires 的入口一律不輸出。
 PUBLISHED = SITE.get("published", False) is True
 

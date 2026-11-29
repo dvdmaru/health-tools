@@ -1,0 +1,186 @@
+{
+  "hba1c": {
+    "page": "hba1c",
+    "aliases": [
+      "HbA1c",
+      "A1c"
+    ],
+    "purpose": "糖化血色素看的是過去約三個月的平均血糖。就算和空腹血糖在同一天抽血，兩行數字回答的也是不同的問題。",
+    "reading": "如果這一行的單位是 %，要對照糖化血色素這一列的範圍。空腹血糖那一列用的是另一種單位。",
+    "limit": "平均值看不出哪一天、哪一餐的血糖特別高。部分貧血也會影響這項結果。",
+    "question": "我的糖化血色素和空腹血糖要怎麼一起看？",
+    "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+    "name": "糖化血色素（HbA1c）"
+  },
+  "ogtt-2h": {
+    "page": "hba1c",
+    "aliases": [
+      "OGTT 2h",
+      "OGTT 2小時",
+      "OGTT 第2小時",
+      "OGTT 2小時血糖",
+      "葡萄糖耐受試驗第2小時",
+      "OGTT",
+      "口服葡萄糖耐受試驗"
+    ],
+    "purpose": "這一列看喝下檢查用糖水兩小時後，血液裡還有多少糖。",
+    "reading": "如果你沒有懷孕，先找「第 2 小時」或「2h」，和喝糖水前的數字分開看。懷孕時請按產檢報告列出的採血時間核對。",
+    "limit": "只有「OGTT」這個名稱，還看不出是哪一次抽血。懷孕時的檢查也有自己的判準。",
+    "question": "這一列是喝糖水後多久抽的？應該對照哪個標準？",
+    "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+    "name": "口服葡萄糖耐受試驗（OGTT，第 2 小時）"
+  },
+  "random-glucose": {
+    "page": "hba1c",
+    "aliases": [
+      "隨機血糖"
+    ],
+    "purpose": "這項檢查看抽血當下血液裡有多少糖，一天中任何時間都可以抽。",
+    "reading": "先確認報告寫的是「隨機血糖」。回診時可以告訴醫師抽血前上一次吃東西的時間。",
+    "limit": "單看這一行，無法知道過去幾個月的平均血糖。醫師也會問當時有沒有口渴、常跑廁所等症狀。",
+    "question": "抽血前我有吃東西，這次隨機血糖要怎麼看？",
+    "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+    "name": "隨機血糖"
+  },
+  "total-chol": {
+    "page": "lipids",
+    "aliases": [],
+    "purpose": "總膽固醇把血液裡各類膽固醇合起來看。報告通常還會分別列出低密度和高密度膽固醇。",
+    "reading": "找到「總」字或 TC，再看同一列的數字。如果院所有標記，也翻到 LDL-C 和 HDL-C 那兩列對照。",
+    "limit": "只看總量，還看不出是哪一種膽固醇較多，也不能算出你個人的心臟病風險。",
+    "question": "我的總膽固醇要和哪幾行血脂一起看？",
+    "source": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+    "name": "總膽固醇（TC）"
+  },
+  "ldl-c": {
+    "page": "lipids",
+    "aliases": [],
+    "purpose": "LDL-C 是血液中由低密度脂蛋白運送的膽固醇。這一項偏高時，膽固醇比較容易在血管壁累積。",
+    "reading": "先認清字首是 LDL。回診時可以問，依你的健康狀況，希望這個數字控制在哪裡。",
+    "limit": "這個數字看不出哪一條血管已經變窄，也不能單靠它決定要不要吃藥。",
+    "question": "以我的健康狀況，LDL-C 的目標是多少？",
+    "source": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+    "name": "低密度脂蛋白膽固醇（LDL-C）"
+  },
+  "hdl-c": {
+    "page": "lipids",
+    "aliases": [],
+    "purpose": "HDL 會把一部分膽固醇帶回肝臟。HDL-C 就是在量這些 HDL 帶著多少膽固醇。",
+    "reading": "這一列也要看偏低的註記。先確認圖例，再和同一份報告的 LDL-C 一起看。",
+    "limit": "即使 HDL-C 在院所列的範圍內，也不能靠它排除心臟病風險。",
+    "question": "我的 HDL-C 和 LDL-C 放在一起，該注意什麼？",
+    "source": "https://medlineplus.gov/hdlthegoodcholesterol.html",
+    "name": "高密度脂蛋白膽固醇（HDL-C）"
+  },
+  "tg": {
+    "page": "lipids",
+    "aliases": [],
+    "purpose": "三酸甘油酯是血液裡的一種脂肪。身體會把一部分暫時用不到的能量存成這種脂肪。",
+    "reading": "先找 TG，再看這次抽血有沒有要求空腹。吃過東西可能影響這行數字。",
+    "limit": "單看這一列，看不出升高的原因，也不知道其他幾項膽固醇的結果。",
+    "question": "這次抽血前有沒有空腹，會影響怎麼看我的 TG 嗎？",
+    "source": "https://medlineplus.gov/lab-tests/triglycerides-test/",
+    "name": "三酸甘油酯（TG）"
+  },
+  "uacr": {
+    "page": "urine-protein-uacr",
+    "aliases": [
+      "UACR",
+      "尿白蛋白與肌酸酐比值"
+    ],
+    "purpose": "白蛋白是一種通常會留在血液裡的蛋白質。UACR 用同一杯尿裡的肌酸酐作對照，幫忙看有多少白蛋白漏到尿中。",
+    "reading": "核對報告有沒有寫 UACR，並看清楚單位，例如 mg/g。尿試紙上的加號是另一種檢查的結果，請分開看兩行結果。",
+    "limit": "一次偏高還不能確定有慢性腎臟病。醫師可能再驗尿，看這個變化是否持續。",
+    "question": "這次尿白蛋白比值需要再驗一次嗎？",
+    "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+    "name": "尿液白蛋白與肌酸酐比值（UACR）"
+  },
+  "creatinine": {
+    "page": "creatinine-egfr",
+    "aliases": [
+      "Creatinine"
+    ],
+    "purpose": "肌肉平常會產生肌酸酐，腎臟會把它從血液中濾出去。驗血中的肌酸酐，可以幫忙了解腎臟過濾的情形。",
+    "reading": "先確認檢體是血液，再看同一列的單位和院所範圍。尿液檢查也可能出現「肌酸酐」。",
+    "limit": "肌肉量也會影響結果。光看一次血中肌酸酐，還無法確定腎功能改變的原因。",
+    "question": "我的血中肌酸酐要怎麼和 eGFR 一起看？",
+    "source": "https://medlineplus.gov/lab-tests/creatinine-test/",
+    "name": "肌酸酐（Creatinine）"
+  },
+  "egfr": {
+    "page": "creatinine-egfr",
+    "aliases": [
+      "eGFR"
+    ],
+    "purpose": "eGFR 是用公式估出腎臟過濾血液的能力。健檢常用血中肌酸酐等資料來估算。",
+    "reading": "先核對採檢日期。如果手邊有舊報告，可以把兩份帶去回診，問醫師怎麼看前後的變化。",
+    "limit": "它是估計值。單次偏低無法告訴你變化持續了多久，也不能單靠這一次就確定是慢性腎臟病。",
+    "question": "這次和上次的 eGFR 變化要怎麼看？",
+    "source": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+    "name": "估算腎絲球過濾率（eGFR）",
+    "more_sources": {
+      "美國國家腎臟基金會的慢性腎臟病定義": "https://www.kidney.org/what-criteria-ckd"
+    }
+  },
+  "sbp": {
+    "page": "blood-pressure",
+    "aliases": [
+      "SBP",
+      "上壓"
+    ],
+    "purpose": "心臟用力把血打出去時，血液對血管壁施的壓力叫收縮壓。血壓寫成一對數字時，它通常是斜線前的數字。",
+    "reading": "先找「收縮壓」或 SBP，也把同一次量的舒張壓記在一起。",
+    "limit": "只量一次，看不出平常是不是都偏高。回診時可以帶上不同時間量到的血壓。",
+    "question": "我這次的收縮壓需要再量嗎？在家要怎麼記？",
+    "source": "https://medlineplus.gov/lab-tests/measuring-blood-pressure/",
+    "name": "收縮壓（SBP）"
+  },
+  "dbp": {
+    "page": "blood-pressure",
+    "aliases": [
+      "DBP",
+      "下壓"
+    ],
+    "purpose": "兩次心跳之間，心臟放鬆時，血液仍會對血管壁施壓。這就是舒張壓，通常寫在血壓斜線後面。",
+    "reading": "先找「舒張壓」或 DBP。如果報告把血壓寫成一對數字，就看斜線後面的數字，再和同一次的收縮壓一起讀。",
+    "limit": "光看一次舒張壓，看不出平常的血壓，也無法推斷同一次的收縮壓高不高。",
+    "question": "我的舒張壓和收縮壓放在一起，要怎麼看？",
+    "source": "https://medlineplus.gov/lab-tests/measuring-blood-pressure/",
+    "name": "舒張壓（DBP）"
+  },
+  "bmi": {
+    "page": "bmi-waist",
+    "aliases": [
+      "BMI"
+    ],
+    "purpose": "BMI 用身高和體重算出一個數字，讓人先看看體重和身高的搭配情形。",
+    "reading": "先核對報告上的身高和體重，再看成人 BMI 分級。孩子和青少年的看法不同。",
+    "limit": "兩個身高、體重相同的人，肌肉和脂肪的多寡可能不同。BMI 分不出這個差別。",
+    "question": "除了 BMI，還要看哪些資料才能了解我的健康狀況？",
+    "source": "https://www.cdc.gov/bmi/about/index.html",
+    "name": "身體質量指數（BMI）"
+  },
+  "waist": {
+    "page": "bmi-waist",
+    "aliases": [],
+    "purpose": "腰圍就是用皮尺量腰部一圈的長度，可以幫忙了解腹部脂肪堆積的情形。",
+    "reading": "先看單位。國健署的量法是把皮尺水平繞在肋骨下緣和骨盆上緣的中間，吐完氣時讀數。你可以核對這次量的位置。",
+    "limit": "腰圍是一個線索，不能告訴你血糖或血脂是多少，這些要看各自的檢查。",
+    "question": "我的腰圍是在哪個位置量的？下次怎麼量才方便比較？",
+    "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=20237",
+    "name": "腰圍"
+  },
+  "uric-acid": {
+    "page": "uric-acid",
+    "aliases": [
+      "尿酸",
+      "Uric acid"
+    ],
+    "purpose": "身體分解一種叫「普林」的物質時會產生尿酸。這項抽血檢查看的是血液裡有多少尿酸。",
+    "reading": "先確認檢體是血液。若有偏高註記，回診時可以一起說明最近有沒有關節突然腫痛。",
+    "limit": "有些人血中尿酸偏高，卻沒有痛風症狀。單看這個數字無法確定關節痛就是痛風。",
+    "question": "我的血中尿酸和關節症狀要怎麼一起判斷？",
+    "source": "https://medlineplus.gov/lab-tests/uric-acid-test/",
+    "name": "血中尿酸（Uric acid）"
+  }
+}

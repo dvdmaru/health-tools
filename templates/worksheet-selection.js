@@ -42,7 +42,7 @@
   }
 
   function includeReportQuestion() {
-    const match = /^#(first-report-[a-z-]+)(?:\/([a-f0-9-]{36}))?$/.exec(location.hash);
+    const match = /^#(first-report-[a-z0-9-]+)(?:\/([a-f0-9-]{36}))?$/.exec(location.hash);
     if (!match) return;
     const [, anchorId, token] = match;
     const anchor = document.getElementById(anchorId);

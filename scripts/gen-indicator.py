@@ -1413,6 +1413,7 @@ def render_page(meta: dict, h1: str, sections: list, crit: list, hist: list,
     title = meta.get("title", h1)
     desc = (sections[0][1][0] if sections[0][1] else "")[:120]
     multi = len(ids) > 1
+    plain_ids = [key for key in ids if key in hl.PLAIN_GUIDES]
 
     shortcuts = [(1, "判準對照"), (4, "回診提問"), (5, "來源與版本")]
     jump_links = "".join(f'<a href="#read-section-{i}">{label}</a>' for i, label in shortcuts if i < len(sections))
@@ -1449,6 +1450,11 @@ def render_page(meta: dict, h1: str, sections: list, crit: list, hist: list,
                         f"❌ {slug}：frontmatter 缺 criteria_chart_caption（判準數線的標題）。")
                 blocks.append(render_number_line(rows, iid, mf, slug, caption))
         else:
+            if i == 0:
+                for key in plain_ids:
+                    name = esc(hl.PLAIN_GUIDES[key]["name"])
+                    blocks.append(f'<details class="search-meaning" id="plain-{key}"><summary>'
+                                  f'{name}：這一項在看什麼？</summary>{hl.plain_guide_content(key)}</details>')
             blocks.extend(f"<p>{esc(p)}</p>" for p in paras)
             if i == 0 and slug == "creatinine-egfr":
                 blocks.append(render_egfr_form_versions(mf))
@@ -1475,6 +1481,17 @@ def render_page(meta: dict, h1: str, sections: list, crit: list, hist: list,
             + f'\n  <p class="ind-foot">{esc(FOOT_LINE)}</p>\n  </main>'
             f'\n<script>{VALUE_LOCATOR_JS}</script>')
 
+    if plain_ids:
+        handoff = (hl.ROOT / "templates/report-handoff.js").read_text(encoding="utf-8")
+        body += f'<script>{handoff}</script>' + """<script>
+        function openPlainGuide() {
+          const target = document.getElementById(location.hash.slice(1));
+          if (target?.matches('details.search-meaning')) target.open = true;
+        }
+        openPlainGuide();
+        window.addEventListener('hashchange', openPlainGuide);
+        </script>"""
+
     page_node = {
         "@type": "MedicalWebPage", "@id": f"{url}#page",
         "name": title, "description": desc, "url": url,
@@ -1497,7 +1514,8 @@ def render_page(meta: dict, h1: str, sections: list, crit: list, hist: list,
                             (title, url)])])
 
     return hl.page_shell(title, desc, url, jsonld, body, "indicators",
-                         extra_css=CHART_CSS + VALUE_LOCATOR_CSS + (ERRATA_CSS if errata else "")
+                         extra_css=CHART_CSS + VALUE_LOCATOR_CSS + (hl.PLAIN_GUIDE_CSS if plain_ids else "")
+                         + (ERRATA_CSS if errata else "")
                          + (EGFR_FORM_CSS if slug == "creatinine-egfr" else ""))
 
 

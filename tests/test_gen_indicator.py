@@ -805,6 +805,20 @@ def _cat_of(summary: str) -> str:
     return re.sub(r"（\d+ 列）$", "", summary).rpartition("｜")[2]
 
 
+class PlainReportGuides(unittest.TestCase):
+    def test_search_and_indicator_pages_share_the_same_guides(self):
+        entries = json.loads((ROOT / "data/report-search.json").read_text())
+        linked = {entry["plain_id"]: entry["label"] for entry in entries if "plain_id" in entry}
+        self.assertEqual(linked, {key: g["name"] for key, g in gen.hl.PLAIN_GUIDES.items()})
+        with tempfile.TemporaryDirectory() as directory:
+            _, _, out, _, _ = build_into(pathlib.Path(directory), True)
+            for key, guide in gen.hl.PLAIN_GUIDES.items():
+                with self.subTest(key=key):
+                    rendered = (out / "indicators" / guide["page"] / "index.html").read_text()
+                    self.assertIn(f'id="plain-{key}"', rendered)
+                    self.assertIn(gen.hl.plain_guide_content(key), rendered)
+
+
 class CriteriaTableGrouping(unittest.TestCase):
     """判準表改成一組一表的原生 <details>：分組鍵、組序、預設展開、沒有列被吃掉。"""
 
@@ -874,7 +888,7 @@ class CriteriaTableGrouping(unittest.TestCase):
     def test_folding_uses_native_details_and_no_script(self):
         """折疊只能用原生 <details>：內容全在 DOM，爬蟲與 RAG 讀得到。"""
         self.assertEqual(len(self.groups), self.html.count('<details class="crit-grp"'))
-        self.assertEqual(len(self.groups), self.html.count("<summary>"))
+        self.assertEqual(len(self.groups), len(re.findall(r'<details class="crit-grp"[^>]*>\s*<summary>', self.html)))
         self.assertEqual([], [s for s in re.findall(r'<script[^>]*\ssrc="([^"]+)"', self.html)
                               if "googletagmanager" not in s])
         self.assertNotIn("onclick", self.html.split("<main>")[1])

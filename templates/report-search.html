@@ -227,6 +227,8 @@
     linePanel.hidden = !kind;
     return kind;
   }
+  const normalResultPosition = document.createComment('搜尋結果');
+  results.before(normalResultPosition);
   function update() {
     const query = input.value.trim();
     panel.classList.toggle('has-query', Boolean(query));
@@ -238,7 +240,13 @@
     const showUrineGuide = !urineChoice.hidden || !dipstickMeaning.hidden;
     // AST 也出現在 fasting 裡。完整名稱只帶到相符項目，共用名稱則保留選擇。
     const namedGuides = entries.filter(entry => entry.guide && entry.names.includes(joined));
-    const exactGuide = namedGuides.length === 1 ? namedGuides[0] : null;
+    const ogttWithoutTime = ['ogtt', '口服葡萄糖耐受試驗', 'oralglucosetolerancetest'].includes(joined);
+    const exactGuide = namedGuides.length === 1 && !ogttWithoutTime ? namedGuides[0] : null;
+    if (exactGuide?.guide.dataset.plain) {
+      status.after(results);
+    } else {
+      normalResultPosition.after(results);
+    }
     let count = 0;
     for (const entry of entries) {
       const {item, names, guide} = entry;
@@ -268,6 +276,7 @@
     status.textContent = incomplete ? '這行的項目名稱只寫了「肝功能」。' :
       lineKind ? '名稱和報告相符時，點選標出的文字即可開啟虛構範例。' :
       !urineChoice.hidden ? '請依報告寫法選一項。' : !dipstickMeaning.hidden ? '找到尿蛋白（試紙）的說明。' :
+      ogttWithoutTime ? '請先看報告上的採血時間，確認是否寫了喝糖水後第 2 小時。' :
       glucoseDetail?.id === 'glucose-sampling-help' ? '請先找採檢註記，確認抽血時是否空腹。' :
       glucoseDetail?.id === 'fpg-meaning' ? '已展開空腹血糖（FPG）的說明。' :
       !query ? '' : count ? '找到 ' + count + ' 個項目' :
@@ -287,7 +296,8 @@
     const confirm = linePanel.querySelector('a:not([hidden])');
     const urineLink = panel.querySelector('.urine-search:not([hidden]) a');
     const glucoseSummary = glucoseGuide.hidden ? null : glucoseGuide.querySelector('details[open] summary');
-    const first = confirm || urineLink || glucoseSummary || (lipidGuide.hidden ? results.querySelector('li:not([hidden]) a') :
+    const plainSummary = results.querySelector('li:not([hidden]) [data-plain][open] summary');
+    const first = confirm || urineLink || plainSummary || glucoseSummary || (lipidGuide.hidden ? results.querySelector('li:not([hidden]) a') :
       lipidGuide.querySelector('details[open] summary') || lipidGuide.querySelector('details:not([hidden]) summary'));
     if (first) {
       event.preventDefault();
