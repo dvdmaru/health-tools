@@ -71,17 +71,30 @@
       <section class="glucose-guide" aria-labelledby="glucose-guide-title">
         <h2 id="glucose-guide-title">我的報告是哪一種血糖檢查？</h2>
         <p>你那一列完整寫了什麼？</p>
-        <details name="glucose-kind">
-          <summary>空腹血糖（FPG）</summary>
+        <details name="glucose-kind" id="fpg-meaning" data-queries="空腹血糖|FPG|空腹血糖（FPG）|fasting plasma glucose">
+          <summary>空腹血糖（FPG）｜這一項在看什麼？</summary>
+          <p>這個數字告訴你，空腹抽血的那一刻，血液裡有多少葡萄糖。</p>
+          <h3>這一行是紅字，我有糖尿病嗎？</h3>
+          <p>先看自己報告上的圖例。如果院所用紅字表示「偏高」，就表示這次結果高過了同一列參考範圍的上限。單看這一筆，還不能確定有糖尿病。醫師通常會再做一次檢驗來確認。</p>
+          <a href="#fpg-example">對照虛構報告裡的空腹血糖這一列</a>
           <p>先找項目名稱裡的「空腹」或 FPG，再把同一列的結果和單位一起讀。</p>
-          <table><caption>教學範例（結果為虛構）</caption>
+          <table id="fpg-example" tabindex="-1"><caption>教學範例（結果為虛構）</caption>
             <thead><tr><th>檢查項目</th><th>結果</th><th>單位</th><th>院所參考範圍</th></tr></thead>
             <tbody><tr><td>空腹血糖</td><td>92</td><td>mg/dL</td><td>本例留白</td></tr></tbody>
           </table>
           <p>這列讀作「空腹血糖 92 mg/dL」。讀自己的報告時，請對照院所印在同一列的參考範圍。</p>
           <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis">美國 NIDDK 的空腹血糖檢查說明（英文）</a>
+          <div class="report-handoff">
+            <div class="question-editor" hidden>
+              <label for="fpg-question">我想問的問題（可修改）</label>
+              <textarea id="fpg-question" rows="2" required maxlength="500" autocomplete="off">{{fpg_question}}</textarea>
+              <button type="button">帶到回診工作表，只勾選空腹血糖</button>
+              <p role="status"></p>
+            </div>
+            <a class="worksheet-link" href="/worksheet/#first-report-fpg-meaning">開啟空腹血糖回診提問格</a>
+          </div>
         </details>
-        <details name="glucose-kind">
+        <details name="glucose-kind" data-queries="糖化血色素|糖化血紅素|HbA1c|A1c|糖化血色素（HbA1c）|hemoglobin A1c|glycated hemoglobin">
           <summary>糖化血色素（HbA1c）</summary>
           <p>找找這一列有沒有「糖化血色素」或 HbA1c，再看單位。表中單位取自下方這篇國健署新聞稿。</p>
           <table><thead><tr><th>檢查項目</th><th>該份資料使用的單位</th></tr></thead>
@@ -90,7 +103,7 @@
           </table>
           <a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4878&amp;pid=19042">國健署〈定期檢查搭配健康習慣，4招顧血糖〉</a>
         </details>
-        <details name="glucose-kind">
+        <details name="glucose-kind" id="glucose-sampling-help" data-queries="血糖|葡萄糖|血糖／葡萄糖|飯前血糖|血中葡萄糖|血漿葡萄糖|glucose|blood glucose">
           <summary>只寫「血糖／葡萄糖」，或沒有寫明是否空腹</summary>
           <p>先確認這是血液檢查，再找報告上的採檢註記。如果項目只寫「飯前血糖」，也請找找有沒有記錄抽血時是否空腹。只看 mg/dL 這個單位，無法分辨當時是否空腹。</p>
           <p>如果仍不確定，回診時可以問「這筆血糖有註明空腹採檢嗎？」</p>
@@ -173,11 +186,10 @@
     }
   }
 
-  const glucoseNames = new Set([
-    '血糖', '葡萄糖', '血糖葡萄糖', '血中葡萄糖', '血漿葡萄糖', 'glucose', 'bloodglucose',
-    '空腹血糖', '飯前血糖', 'fpg', '空腹血糖fpg', 'fastingplasmaglucose',
-    '糖化血色素', '糖化血紅素', 'hba1c', 'a1c', '糖化血色素hba1c', 'hemoglobina1c', 'glycatedhemoglobin'
-  ]);
+  const glucoseByName = new Map();
+  for (const detail of glucoseGuide.querySelectorAll('details[data-queries]')) {
+    for (const alias of detail.dataset.queries.split('|')) glucoseByName.set(compact(alias), detail);
+  }
   const linePanel = panel.querySelector('#report-line');
   const preview = linePanel.querySelector('.report-line-preview');
   // 只轉等長的全形 ASCII，讓比對位置仍能切回讀者原本的字串。
@@ -237,10 +249,9 @@
       if (matches) count++;
     }
     updateLipidGuide(joined);
-    glucoseGuide.hidden = !glucoseNames.has(joined);
-    if (glucoseGuide.hidden) {
-      for (const detail of glucoseGuide.querySelectorAll('details[open]')) detail.open = false;
-    }
+    const glucoseDetail = glucoseByName.get(joined);
+    glucoseGuide.hidden = !glucoseDetail;
+    for (const detail of glucoseGuide.querySelectorAll('details')) detail.open = detail === glucoseDetail;
     const incomplete = lineKind === 'liver';
     miss.querySelector('.miss-hint').hidden = incomplete;
     miss.querySelector('.liver-name-help').hidden = !incomplete;
@@ -257,6 +268,8 @@
     status.textContent = incomplete ? '這行的項目名稱只寫了「肝功能」。' :
       lineKind ? '名稱和報告相符時，點選標出的文字即可開啟虛構範例。' :
       !urineChoice.hidden ? '請依報告寫法選一項。' : !dipstickMeaning.hidden ? '找到尿蛋白（試紙）的說明。' :
+      glucoseDetail?.id === 'glucose-sampling-help' ? '請先找採檢註記，確認抽血時是否空腹。' :
+      glucoseDetail?.id === 'fpg-meaning' ? '已展開空腹血糖（FPG）的說明。' :
       !query ? '' : count ? '找到 ' + count + ' 個項目' :
       !glucoseGuide.hidden ? '請依報告上的寫法選擇下方說明。' :
       '找不到符合的項目名稱。';
@@ -273,7 +286,8 @@
     if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
     const confirm = linePanel.querySelector('a:not([hidden])');
     const urineLink = panel.querySelector('.urine-search:not([hidden]) a');
-    const first = confirm || urineLink || (lipidGuide.hidden ? results.querySelector('li:not([hidden]) a') :
+    const glucoseSummary = glucoseGuide.hidden ? null : glucoseGuide.querySelector('details[open] summary');
+    const first = confirm || urineLink || glucoseSummary || (lipidGuide.hidden ? results.querySelector('li:not([hidden]) a') :
       lipidGuide.querySelector('details[open] summary') || lipidGuide.querySelector('details:not([hidden]) summary'));
     if (first) {
       event.preventDefault();
@@ -281,7 +295,11 @@
     }
   });
   panel.querySelector('#reader-search-controls').hidden = false;
+  if (location.hash === '#fpg-example' && !input.value) input.value = 'FPG';
   update();
+  if (location.hash === '#fpg-example' && !glucoseGuide.hidden) {
+    document.getElementById('fpg-example').scrollIntoView();
+  }
   if (location.hash === '#report-query') input.focus();
 })();
 </script>
