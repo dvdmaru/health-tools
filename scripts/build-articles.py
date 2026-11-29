@@ -24,6 +24,7 @@ import sys
 
 try:
     import markdown as md_lib
+    from markdown.extensions.toc import TocExtension, slugify_unicode
 except ImportError:  # pragma: no cover
     md_lib = None
 
@@ -156,7 +157,7 @@ def prune_stale_article_dirs(art_root: pathlib.Path, keep_slugs: set):
 
 # ---------- 文章渲染 ----------
 
-def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=None):
+def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=None, contents=""):
     url = f"{BASE}/articles/{slug}/"
     title = meta.get("title", slug)
     desc = meta.get("subtitle", excerpt)[:300]
@@ -201,6 +202,7 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
   <div class="art-meta"><span>{_date_disp(meta.get('date', ''))}</span><span>{SITE['org_name']}</span></div>
   {cover_html}
   {lede_html}
+  {contents}
   <article class="prose">
 {body_html}
   </article>
@@ -443,8 +445,8 @@ def render_home(articles):
         f'<p class="pg-sub">{html_lib.escape(SITE["website_desc"])}</p>')
     body = f"""  <main>
   {entry}
-  <h2 class="sec-h">最新整理</h2>
-{cards}
+  <div class="list-heading"><h2 class="sec-h">最新閱讀指南</h2><a href="/articles/">所有指南 →</a></div>
+  <div class="guide-list">{cards}</div>
   {faq_sec}
   </main>"""
     jsonld = hl.graph_ld([hl.org_node(), hl.website_node(),
@@ -460,7 +462,7 @@ def render_articles_index(articles):
     body = f"""  <main>
   <h1 class="pg-h1">{html_lib.escape(title)}</h1>
   <p class="pg-sub">{html_lib.escape(desc)}</p>
-{cards}
+  <div class="guide-list">{cards}</div>
   </main>"""
     jsonld = hl.graph_ld([
         hl.org_node(), hl.website_node(),
@@ -568,6 +570,9 @@ def write_indexnow_key(pub: pathlib.Path, key_file: pathlib.Path):
 
 
 def build():
+    if hl.PUBLISHED:
+        (PUB / "assets").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / "templates/report-desk.webp", PUB / "assets/report-desk.webp")
     draft_excludes = load_draft_excludes()
     articles = []
     if SRC.exists():
@@ -588,7 +593,11 @@ def build():
             body = hl.strip_h1(body)
             excerpt = hl.extract_excerpt(body)
             faq = hl.parse_faq(body)
-            body_html = md_lib.markdown(body, extensions=["extra", "sane_lists"])
+            converter = md_lib.Markdown(extensions=["extra", "sane_lists",
+                TocExtension(toc_depth="2-2", slugify=slugify_unicode)])
+            body_html = converter.convert(body)
+            contents = (f'<details class="article-contents"><summary>本篇目錄</summary>{converter.toc}</details>'
+                        if len(converter.toc_tokens) > 1 else "")
             body_html = (body_html.replace("<table>", '<div class="prose-tblwrap"><table>')
                                   .replace("</table>", "</table></div>"))
             out_dir = PUB / "articles" / slug
@@ -597,7 +606,7 @@ def build():
                 if asset.is_file() and asset.suffix != ".md":
                     shutil.copy2(asset, out_dir / asset.name)
             articles.append({"slug": slug, "meta": meta, "excerpt": excerpt,
-                             "faq": faq, "body_html": body_html, "out_dir": out_dir})
+                             "faq": faq, "body_html": body_html, "contents": contents, "out_dir": out_dir})
 
     # 真下架：曾上線後改回草稿或整篇移除的文章，輸出目錄必須刪掉——
     # 只從 index／sitemap 拿掉不算下架，知道網址的人仍讀得到。
@@ -609,7 +618,7 @@ def build():
         prev_nav = articles[i + 1] if i + 1 < len(articles) else None   # 較舊
         next_nav = articles[i - 1] if i > 0 else None                   # 較新
         html_out = render_article(a["meta"], a["body_html"], a["slug"], a["excerpt"],
-                                  a["faq"], prev_nav=prev_nav, next_nav=next_nav)
+                                  a["faq"], prev_nav=prev_nav, next_nav=next_nav, contents=a["contents"])
         (a["out_dir"] / "index.html").write_text(html_out, encoding="utf-8")
         print(f"✅ {a['slug']}")
 
