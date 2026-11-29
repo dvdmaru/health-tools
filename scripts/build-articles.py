@@ -280,6 +280,9 @@ REPORT_CSS = """
 .liver-original button { padding:8px 12px; cursor:pointer; font:inherit; }
 .liver-rows button,.result-columns button { cursor:pointer; background:var(--surface); border:1px solid var(--line-2); border-radius:var(--radius-sm); }
 .liver-rows .correct,.result-columns .correct { background:var(--accent-soft); outline:2px solid var(--accent); outline-offset:-2px; }
+.sample-date { padding-inline-start:12px; border-inline-start:2px solid var(--line); }
+.sample-date h5 { font:inherit; font-weight:600; margin:12px 0 4px; }
+.result-columns.date-pair { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:32em; }
 .result-feedback:empty { margin:0; }
 .alt-result-guide details { margin-block:12px; }
 .alt-result-guide summary { padding-block:6px; cursor:pointer; font-weight:600; }
@@ -364,6 +367,7 @@ def render_reading_row(row, sources):
             notes.append(guide.replace("{{field_id}}", field_id).replace("{{result}}", esc(value))
                          .replace("{{unit}}", fields["單位"][1]).replace("{{reference}}", reference)
                          .replace("{{reference_id}}", reference_id).replace("{{explanation}}", esc(explanation))
+                         .replace("{{date_question}}", esc(hl.ALT_DATE_QUESTION))
                          .replace("{{question}}", esc(hl.ALT_CURRENT_QUESTION)))
         elif row_id == "read-alt" and label == "院所參考範圍":
             guide = (ROOT / "templates/alt-reference-guide.html").read_text(encoding="utf-8")

@@ -17,6 +17,41 @@
   <details>
     <summary>我的報告看不出哪欄是本次</summary>
     <p>先找 GPT（ALT）那一列，再往上看欄名。若欄名寫的是日期，請對照這次的採檢日期，確認哪一欄對應這次抽血。</p>
+    <details class="sample-date" data-correct="matched" data-pair="collected">
+      <summary>報告上有好幾個日期，哪個是這次採檢？</summary>
+      <p>這份虛構報告列出同一年的兩次抽血。先看表頭哪一天採檢，再找 GPT（ALT）哪一欄是這次的結果。日期和數值都是教學設定。</p>
+      <p class="result-prompt" hidden>可以點選表頭的日期，也可以直接選結果欄。</p>
+      <h5>報告表頭</h5>
+      <div class="result-columns date-pair">
+        <div data-answer="collected"><span>採檢日期</span><strong>5/08</strong></div>
+        <div data-answer="issued"><span>報告日期</span><strong>5/10</strong></div>
+      </div>
+      <h5>GPT（ALT）檢驗結果</h5>
+      <div class="result-columns date-pair">
+        <div data-answer="earlier"><span>3/12 採檢</span><strong>52 {{unit}}</strong></div>
+        <div data-answer="matched"><span>5/08 採檢</span><strong>{{result}} {{unit}}</strong></div>
+      </div>
+      <p class="result-feedback" role="status"></p>
+      <template data-for="collected">找到採檢日期了。請在 GPT（ALT）這一列選出同樣寫著「5/08 採檢」的結果欄。</template>
+      <template data-for="issued">5/10 是這份虛構報告的出具日期。回到表頭找「採檢日期」，再對照結果欄。</template>
+      <template data-for="earlier">這格是 3/12 抽血的結果。再看一次表頭的採檢日期，選日期相符的那一欄。</template>
+      <template data-for="matched">選對了。表頭「採檢日期 5/08」對應「5/08 採檢」欄，這次的虛構結果是 {{result}} {{unit}}。</template>
+      <noscript><p>表頭寫「採檢日期 5/08」，對應下方「5/08 採檢」欄的 {{result}} {{unit}}。5/10 是這份虛構報告的出具日期。</p></noscript>
+      <details>
+        <summary>我的報告只寫「日期」</summary>
+        <p>先看表頭或附註，找找院所有沒有說明這個日期代表什麼。仍不確定時，可以把下面的問題帶去回診。</p>
+        <div class="report-handoff">
+          <div class="question-editor" hidden>
+            <label for="sample-date-question">我想問的問題（可改寫）</label>
+            <textarea id="sample-date-question" rows="2" required maxlength="500" autocomplete="off">{{date_question}}</textarea>
+            <button type="button">帶到回診工作表，只勾選 GPT（ALT）</button>
+            <p role="status"></p>
+          </div>
+          <a class="worksheet-link" href="/worksheet/#first-report-alt-date">前往工作表的 GPT（ALT）提問格</a>
+          <noscript><p>回診時可以問「{{date_question}}」</p></noscript>
+        </div>
+      </details>
+    </details>
     <div class="report-handoff">
       <p>如果仍看不出來，可以把問題帶去問開立報告的院所。</p>
       <div class="question-editor" hidden>

@@ -453,7 +453,8 @@ def render_block(block: dict, mf: dict) -> str:
             f'<span class="guide-anchor" id="first-report-{key}" data-question="{esc(item["question"])}"></span>'
             for key, item in hl.FIRST_REPORT_ITEMS.items() if item["worksheet_id"] == item_id)
         if item_id == hl.FIRST_REPORT_ITEMS["alt"]["worksheet_id"]:
-            for key, question in (("reference", hl.ALT_REFERENCE_QUESTION), ("current", hl.ALT_CURRENT_QUESTION)):
+            for key, question in (("reference", hl.ALT_REFERENCE_QUESTION), ("current", hl.ALT_CURRENT_QUESTION),
+                                  ("date", hl.ALT_DATE_QUESTION)):
                 guide_anchor += (f'<span class="guide-anchor" id="first-report-alt-{key}" '
                                  f'data-question="{esc(question)}"></span>')
         items.append(
