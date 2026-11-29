@@ -1,6 +1,22 @@
 [
-  {"label":"丙胺酸轉胺酶 GPT（ALT）","aliases":["肝功能","肝指數","肝酵素","丙胺酸轉氨酶","alanine aminotransferase","alanine transaminase","SGPT"],"href":"/adult-report/#read-alt"},
-  {"label":"天門冬胺酸轉胺酶 GOT（AST）","aliases":["肝功能","肝指數","肝酵素","天門冬胺酸轉氨酶","aspartate aminotransferase","SGOT"],"href":"/adult-report/#report-ast"},
+  {"label":"丙胺酸轉胺酶 GPT（ALT）","aliases":["GPT","ALT","GPT（ALT）","ALT（GPT）","肝功能","肝指數","肝酵素","丙胺酸轉胺酶","丙胺酸轉氨酶","alanine aminotransferase","alanine transaminase","SGPT"],"href":"/adult-report/#read-alt",
+   "meaning":{
+     "name":"GPT（ALT）",
+     "purpose":"GPT 主要在肝臟裡，平常血液裡也有少量。肝細胞受傷時，更多 GPT 可能跑進血液裡。驗這一項，就是在找肝細胞有沒有受傷的線索。",
+     "limit":"只看 GPT 高了多少，還不知道你有沒有肝病，也看不出肝臟受傷的程度。醫師會把它和其他檢查結果放在一起看。",
+     "example_href":"/adult-report/#read-alt-field-5",
+     "example_label":"看 GPT 虛構報告的 H 註記",
+     "worksheet_anchor":"first-report-alt-meaning"
+   }},
+  {"label":"天門冬胺酸轉胺酶 GOT（AST）","aliases":["GOT","AST","GOT（AST）","AST（GOT）","肝功能","肝指數","肝酵素","天門冬胺酸轉胺酶","天門冬胺酸轉氨酶","aspartate transaminase","aspartate aminotransferase","SGOT"],"href":"/adult-report/#report-ast",
+   "meaning":{
+     "name":"GOT（AST）",
+     "purpose":"驗 GOT 可以幫忙了解肝臟的狀況。GOT 主要在肝臟裡，肌肉等地方也有。這些地方的細胞受傷時，血液裡的 GOT 都可能變多。",
+     "limit":"只看 GOT 偏高，還分不出變化是來自肝臟、肌肉或其他地方。醫師會一起看 GPT 等檢查結果，再判斷可能的原因。",
+     "example_href":"/adult-report/#read-alt-field-1",
+     "example_label":"看虛構報告裡並排的 GOT 和 GPT",
+     "worksheet_anchor":"first-report-ast-meaning"
+   }},
   {"label":"尿蛋白（尿液蛋白質）","aliases":["urine protein","urinary protein","protein (urine)","尿液檢查"],"href":"/adult-report/#read-urine-protein"},
   {"label":"尿液白蛋白與肌酸酐比值（UACR）","aliases":["尿白蛋白肌酸酐比","urine albumin-to-creatinine ratio","urinary albumin creatinine ratio"],"href":"/indicators/urine-protein-uacr/#uacr-classification"},
   {"label":"肌酸酐（Creatinine）","aliases":["腎功能","血清肌酸酐","serum creatinine","Scr"],"href":"/adult-report/#report-creatinine"},

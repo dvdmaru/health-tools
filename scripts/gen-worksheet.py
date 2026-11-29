@@ -452,6 +452,10 @@ def render_block(block: dict, mf: dict) -> str:
         guide_anchor = "".join(
             f'<span class="guide-anchor" id="first-report-{key}" data-question="{esc(item["question"])}"></span>'
             for key, item in hl.FIRST_REPORT_ITEMS.items() if item["worksheet_id"] == item_id)
+        if block["slug"] == "ast-alt" and ind["id"] in ("ast", "alt"):
+            name = esc(ind["label"])
+            guide_anchor += (f'<span class="guide-anchor" id="first-report-{ind["id"]}-meaning" '
+                             f'data-question="我的 {name} 和其他檢查一起看，有什麼意思？需要追蹤嗎？"></span>')
         if item_id == hl.FIRST_REPORT_ITEMS["alt"]["worksheet_id"]:
             for key, question in (("reference", hl.ALT_REFERENCE_QUESTION), ("current", hl.ALT_CURRENT_QUESTION),
                                   ("date", hl.ALT_DATE_QUESTION)):

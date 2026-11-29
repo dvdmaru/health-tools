@@ -326,13 +326,31 @@ def render_lipid_rows(entries):
     return "".join(rows)
 
 
+def render_search_meaning(guide):
+    esc = html_lib.escape
+    name = esc(guide["name"])
+    return (
+        f'<details class="search-meaning"><summary>這一項在看什麼？'
+        f'<span class="meaning-name">{name}</span></summary>'
+        f'<p>{esc(guide["purpose"])}</p>'
+        '<h3>這一行被標紅了，代表什麼？</h3>'
+        '<p>先找自己報告上的圖例。如果院所用紅字表示「偏高」，'
+        '就表示這次的結果超過了同一行參考範圍的上限。</p>'
+        f'<h3>光看數字，還不知道什麼？</h3><p>{esc(guide["limit"])}</p>'
+        '<div class="meaning-links"><a href="/articles/liver-test-names/">讀懂 GOT 和 GPT 的差別</a>'
+        f'<a href="{esc(guide["example_href"])}">{esc(guide["example_label"])}</a>'
+        f'<a href="/worksheet/#{esc(guide["worksheet_anchor"])}">把 {name} 的問題帶到回診工作表</a>'
+        '</div></details>')
+
+
 def render_report_search():
     entries = json.loads((ROOT / "data/report-search.json").read_text(encoding="utf-8"))
     items = []
     for entry in entries:
         names = "|".join([entry["label"], *entry["aliases"]])
+        guide = render_search_meaning(entry["meaning"]) if "meaning" in entry else ""
         items.append(f'<li data-names="{html_lib.escape(names)}"><a href="{html_lib.escape(entry["href"])}">'
-                     f'{html_lib.escape(entry["label"])}</a></li>')
+                     f'{html_lib.escape(entry["label"])}</a>{guide}</li>')
     examples = json.loads((ROOT / "data/report-reading-examples.json").read_text(encoding="utf-8"))
     alt = next(row for row in examples if row["id"] == "read-alt")
     cells = []

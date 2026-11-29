@@ -102,7 +102,7 @@
 (() => {
   const panel = document.getElementById('report-search');
   const input = panel.querySelector('input');
-  const results = panel.querySelector('ul');
+  const results = panel.querySelector('.reader-results');
   const status = panel.querySelector('[role=status]');
   const miss = panel.querySelector('#search-miss');
   const original = miss.querySelector('#miss-name');
@@ -123,7 +123,7 @@
   const terms = text => normalize(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const compact = text => terms(text).join('');
   const entries = Array.from(results.children, item => ({
-    item, names: item.dataset.names.split('|').map(compact)
+    item, names: item.dataset.names.split('|').map(compact), guide: item.querySelector('.search-meaning')
   }));
   const lipidGuide = panel.querySelector('.lipid-guide');
   const lipidRows = Array.from(lipidGuide.querySelectorAll('details'), row => ({
@@ -188,10 +188,15 @@
     const lineKind = showReportLine(input.value);
     const tokens = terms(query);
     const joined = tokens.join('');
+    // AST 也出現在 fasting 裡。完整名稱只帶到相符項目，共用名稱則保留選擇。
+    const namedGuides = entries.filter(entry => entry.guide && entry.names.includes(joined));
+    const exactGuide = namedGuides.length === 1 ? namedGuides[0] : null;
     let count = 0;
-    for (const {item, names} of entries) {
-      const matches = !lineKind && joined && (names.some(name => name.includes(joined)) ||
-        tokens.every(token => names.some(name => name.includes(token))));
+    for (const entry of entries) {
+      const {item, names, guide} = entry;
+      const matches = !lineKind && joined && (exactGuide ? entry === exactGuide :
+        names.some(name => name.includes(joined)) || tokens.every(token => names.some(name => name.includes(token))));
+      if (guide) guide.open = Boolean(matches && entry === exactGuide);
       item.hidden = !matches;
       if (matches) count++;
     }
