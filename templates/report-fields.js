@@ -53,22 +53,25 @@ for (const link of document.querySelectorAll('.guide-options a[href^="#"], .resu
 }
 
 for (const resultGuide of document.querySelectorAll('[data-correct]')) {
-  const nextField = resultGuide.querySelector('.result-next');
-  nextField.hidden = true;
-  resultGuide.querySelector('.result-prompt').hidden = false;
-  for (const cell of resultGuide.querySelectorAll('[data-answer]')) {
+  const nextField = resultGuide.querySelector(':scope > .result-next');
+  if (nextField) nextField.hidden = true;
+  resultGuide.querySelector(':scope > .result-prompt').hidden = false;
+  const buttons = new Map();
+  for (const cell of resultGuide.querySelectorAll(':scope > div > [data-answer]')) {
     const answer = cell.dataset.answer;
     const button = document.createElement('button');
     button.type = 'button';
     button.append(...cell.childNodes);
+    buttons.set(answer, button);
     cell.replaceWith(button);
     button.addEventListener('click', () => {
-      resultGuide.querySelector('.correct')?.classList.remove('correct');
       const correct = answer === resultGuide.dataset.correct;
-      button.classList.toggle('correct', correct);
-      const message = resultGuide.querySelector('template[data-for="' + answer + '"]');
-      resultGuide.querySelector('.result-feedback').textContent = message.content.textContent;
-      nextField.hidden = !correct;
+      for (const [key, choice] of buttons) {
+        choice.classList.toggle('correct', correct && (key === answer || key === resultGuide.dataset.pair));
+      }
+      const message = resultGuide.querySelector(':scope > template[data-for="' + answer + '"]');
+      resultGuide.querySelector(':scope > .result-feedback').textContent = message.content.textContent;
+      if (nextField) nextField.hidden = !correct;
     });
   }
 }
