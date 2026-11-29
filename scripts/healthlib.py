@@ -32,6 +32,7 @@ PUBLISHED = SITE.get("published", False) is True
 # ---------- GA4（config/site.json 的 ga_id 為空 → 不輸出 tag） ----------
 
 # 讀報告範例及工作表共用同一組提問與目的項目。
+FPG_MEANING_QUESTION = "我這次的空腹血糖需要再驗一次嗎？"
 DIPSTICK_MEANING_QUESTION = "我的尿蛋白試紙結果有加號，需要再驗一次嗎？"
 ALT_DATE_QUESTION = "這個日期指的是哪一天？哪一欄對應我這次抽血？"
 ALT_CURRENT_QUESTION = "我這份報告的 GPT（ALT），哪一欄是這次的檢驗結果？"

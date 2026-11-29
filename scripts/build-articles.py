@@ -74,8 +74,8 @@ INDEX_CSS = """
 .urine-search h2 { margin:0; font-size:1.15rem; }
 .urine-search h3 { margin:14px 0 4px; font-size:1rem; }
 .urine-search p { max-width:42em; margin:8px 0; }
-.urine-search textarea { display:block; box-sizing:border-box; width:100%; max-width:42em; padding:8px; font:inherit; }
-.urine-search button { margin-top:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+.urine-search textarea, .glucose-guide textarea { display:block; box-sizing:border-box; width:100%; max-width:42em; padding:8px; font:inherit; }
+.urine-search button, .glucose-guide button { margin-top:8px; padding:8px 14px; font:inherit; cursor:pointer; }
 .glucose-guide { margin:12px 0; padding:12px; border:1px solid var(--accent-line); border-radius:var(--radius-sm); }
 .glucose-guide h2 { margin:0; font-size:1.1rem; }
 .glucose-guide p { margin:8px 0; }
@@ -367,6 +367,7 @@ def render_report_search():
     template = (ROOT / "templates/report-search.html").read_text(encoding="utf-8")
     return (template.replace("{{original_item_script}}", (ROOT / "templates/original-item-form.js").read_text(encoding="utf-8"))
             .replace("{{handoff_script}}", (ROOT / "templates/report-handoff.js").read_text(encoding="utf-8"))
+            .replace("{{fpg_question}}", html_lib.escape(hl.FPG_MEANING_QUESTION))
             .replace("{{dipstick_question}}", html_lib.escape(hl.DIPSTICK_MEANING_QUESTION))
             .replace("{{search_items}}", "".join(items))
             .replace("{{miss_example}}", "".join(cells))
