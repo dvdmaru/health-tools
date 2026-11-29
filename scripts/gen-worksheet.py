@@ -517,6 +517,11 @@ def render_page(blocks: list, mf: dict) -> str:
         '<p class="original-missing" hidden>此分頁找不到先前確認的原文與問題。</p>'
         '<p class="ws-noprint"><a href="/#report-query">回首頁搜尋</a></p></section>'
         f'  {render_picker(blocks)}\n'
+        '<section id="first-report-glucose-pair" class="guide-anchor ws-pair" hidden '
+        'data-items="ws-hba1c-fpg ws-hba1c-hba1c" '
+        f'data-question="{esc(hl.GLUCOSE_PAIR_QUESTION)}">'
+        '<h3>空腹血糖（FPG）與糖化血色素（HbA1c）</h3>'
+        '<div class="ws-question">這兩項，我想一起問</div></section>'
         f'  <div class="ws-blocks">{"".join(render_block(b, mf) for b in blocks)}</div>\n'
         f'  <p class="ws-foot">共 {len(blocks)} 個指標區塊、{n_rows} 個切點。</p>\n'
         '  </main>')

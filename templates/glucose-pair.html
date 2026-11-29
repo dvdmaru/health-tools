@@ -1,0 +1,65 @@
+<details class="search-meaning glucose-pair" id="glucose-pair">
+  <summary>這兩行要怎麼一起看？空腹血糖與糖化血色素</summary>
+  <p>報告上的一行，就是表格中橫著讀的一列。先從項目名稱往右看。</p>
+  <table>
+    <caption>同一天抽血的兩列虛構報告</caption>
+    <thead><tr><th scope="col">檢查項目</th><th scope="col">結果（虛構）</th><th scope="col">單位</th><th scope="col">採檢資料（虛構）</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">空腹血糖（FPG）</th><td>92</td><td>mg/dL</td><td>5 月 8 日，空腹</td></tr>
+      <tr><th scope="row">糖化血色素（HbA1c）</th><td>5.4</td><td>%</td><td>5 月 8 日</td></tr>
+    </tbody>
+  </table>
+  <p>表裡的數字是虛構的，只用來練習找欄位。本例省略參考範圍，讀自己的報告時請找院所印的範圍。</p>
+  <div class="pair-quiz" hidden>
+    <fieldset data-answer="fpg"><legend>哪一列看空腹抽血當下的血糖？</legend>
+      <button type="button" value="fpg" aria-pressed="false">空腹血糖（FPG）</button>
+      <button type="button" value="hba1c" aria-pressed="false">糖化血色素（HbA1c）</button>
+      <p role="status"></p>
+    </fieldset>
+    <fieldset data-answer="hba1c"><legend>哪一列看過去約三個月的平均血糖？</legend>
+      <button type="button" value="fpg" aria-pressed="false">空腹血糖（FPG）</button>
+      <button type="button" value="hba1c" aria-pressed="false">糖化血色素（HbA1c）</button>
+      <p role="status"></p>
+    </fieldset>
+  </div>
+  <noscript><p>空腹血糖反映空腹抽血當下的血糖。糖化血色素反映過去約三個月的平均血糖。</p></noscript>
+  <h3>換成你的報告，分兩列核對</h3>
+  <p>先看兩列各自的採檢日期。空腹血糖那列若有空腹或採檢時間的註記，也一起核對。</p>
+  <ol>
+    <li>找到空腹血糖（FPG），沿著同一列讀結果、單位和院所印的參考範圍。</li>
+    <li>換到糖化血色素（HbA1c），再讀一次這一列的結果、單位和參考範圍。兩列各看自己的範圍。單位以你報告上印的為準，不必換算成範例的單位。</li>
+    <li>如果哪一列有紅字、H、L 或箭頭，找自己報告的圖例（記號說明），看院所用這個記號表示什麼。範圍或圖例找不到，可以先翻表頭、註腳或附註。</li>
+  </ol>
+  <p>只要有一列被標記，或你想知道兩項合起來怎麼看，都可以把兩列一起帶去問醫師。</p>
+  <p><a href="https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis">美國 NIDDK 的血糖檢查說明（英文）</a> · <a href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/">MedlinePlus 的檢驗報告閱讀說明（英文）</a></p>
+  <div class="report-handoff">
+    <div class="question-editor" hidden>
+      <label for="glucose-pair-question">這兩項，我想一起問（可修改）</label>
+      <textarea id="glucose-pair-question" rows="2" required maxlength="500" autocomplete="off">{{question}}</textarea>
+      <button type="button">帶到回診工作表，只勾選 FPG 和 HbA1c</button>
+      <p role="status"></p>
+    </div>
+    <a class="worksheet-link" href="/worksheet/#first-report-glucose-pair">開啟兩項共用的回診提問格</a>
+  </div>
+</details>
+<script>
+(() => {
+  const quiz = document.querySelector('#glucose-pair .pair-quiz');
+  const meaning = {
+    fpg: '空腹血糖反映空腹抽血當下的血糖。',
+    hba1c: '糖化血色素反映過去約三個月的平均血糖。'
+  };
+  quiz.addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    const group = choice.closest('fieldset');
+    for (const option of group.querySelectorAll('button')) {
+      option.setAttribute('aria-pressed', String(option === choice));
+    }
+    const correct = choice.value === group.dataset.answer;
+    group.querySelector('[role=status]').textContent =
+      (correct ? '答對了。' : '再試一次。') + meaning[choice.value];
+  });
+  quiz.hidden = false;
+})();
+</script>
