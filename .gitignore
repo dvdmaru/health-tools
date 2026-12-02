@@ -13,6 +13,13 @@ node_modules/
 # 產物 diff、掩蓋真正的變更。_headers 是手寫設定檔，不是產物，要進。
 public-health/*
 !public-health/_headers
+# 已發行舊頁的 CSS 仍可在乾淨 checkout 取得；檔名 SHA 由建置驗證。
+!public-health/assets/
+public-health/assets/*
+!public-health/assets/hl-6a52e55a93.css
+.scheduled-health/
+.scheduled-build-*/
+.scheduled-build.lock
 
 # ☠️ licensed-cite-only 的來源快照不入版控。
 # 這個 repo 是 public 的，而 data/sources/schema.json 對 licensed-cite-only 的定義是

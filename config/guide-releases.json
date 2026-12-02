@@ -1,0 +1,29 @@
+{
+  "releases": [
+    {
+      "slug": "egfr-g3a-g3b-report",
+      "at": "2026-12-04T10:00:00+08:00",
+      "sha256": "0d120553d777c7b6c6c215872b98838b49cdbbb948b895e2c894fd7508fe4bd3"
+    },
+    {
+      "slug": "adult-bmi-18-5-24-27",
+      "at": "2026-12-05T10:00:00+08:00",
+      "sha256": "75155402cf646e023f0d4302be406d13fcd065fdf8c602a4acb4997b5ab2ff16"
+    },
+    {
+      "slug": "blood-pressure-130-80-criteria",
+      "at": "2026-12-06T10:00:00+08:00",
+      "sha256": "58ccb48f04abb32a3cc186ab62c5ecf8f7cd552d48e96e9c0dd39a92a5e552c3"
+    },
+    {
+      "slug": "glucose-fpg-hba1c-disagree",
+      "at": "2026-12-07T10:00:00+08:00",
+      "sha256": "518cdef57b83ef088416bee53ae60233c80a22ba059c483dfc8c160a5f0d3bb2"
+    },
+    {
+      "slug": "uric-acid-high-report",
+      "at": "2026-12-08T10:00:00+08:00",
+      "sha256": "cc5ce39fdd76934035b238dc6ec614c8638094b75b8124e02717c3543d2469e4"
+    }
+  ]
+}

@@ -187,11 +187,15 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
         )
         related_html = f'<nav aria-labelledby="related-guides"><h2 id="related-guides" class="sec-h">延伸閱讀</h2><ul>{links}</ul></nav>'
 
+    published = meta.get("published_at") or meta.get("date", "")
+    modified = meta.get("updated")
+    if not modified or modified == meta.get("date"):
+        modified = published
     art_node = {
         "@type": "Article", "@id": f"{url}#article",
         "headline": title, "description": desc,
-        "datePublished": meta.get("date", ""),
-        "dateModified": (meta.get("updated") or meta.get("date", "")),
+        "datePublished": published,
+        "dateModified": modified,
         "inLanguage": "zh-Hant", "mainEntityOfPage": url,
         "author": {"@id": f"{BASE}/#org"},
         "publisher": {"@id": f"{BASE}/#org"},
@@ -206,7 +210,7 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
 
     date = html_lib.escape(meta.get("date", ""))
     updated = html_lib.escape(meta.get("updated", ""))
-    dates = f'<time datetime="{date}">{_date_disp(date)}</time>'
+    dates = f'<time datetime="{html_lib.escape(published)}">{_date_disp(date)}</time>'
     if updated and updated != date:
         dates += f' <span>更新於 <time datetime="{updated}">{_date_disp(updated)}</time></span>'
     body = f"""  <main>
@@ -523,14 +527,14 @@ def render_articles_index(articles):
 
 def _rfc822(date_str):
     import datetime
+    from email.utils import format_datetime
     try:
-        d = datetime.date.fromisoformat(str(date_str))
+        stamp = datetime.datetime.fromisoformat(str(date_str))
     except ValueError:
         return ""
-    wd = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d.weekday()]
-    mo = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.month - 1]
-    return f"{wd}, {d.day:02d} {mo} {d.year} 00:00:00 +0800"
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=8)))
+    return format_datetime(stamp)
 
 
 def render_feed(articles):
@@ -540,7 +544,7 @@ def render_feed(articles):
     for a in articles[:FEED_MAX]:
         m = a["meta"]
         url = f"{BASE}/articles/{a['slug']}/"
-        pub = _rfc822(m.get("date", ""))
+        pub = _rfc822(m.get("published_at") or m.get("date", ""))
         pub_line = f"      <pubDate>{pub}</pubDate>\n" if pub else ""
         items.append(
             "    <item>\n"
