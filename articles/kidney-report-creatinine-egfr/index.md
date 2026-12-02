@@ -4,6 +4,7 @@ subtitle: 血中肌酸酐看濃度，eGFR 估計過濾能力，尿檢則提供�
 lede: 想知道腎臟過濾血液的情形，先找「血清肌酸酐」和「估算腎絲球過濾率（eGFR）」。想知道尿裡有沒有蛋白質，要翻到尿液檢查。三行即使印在同一頁，回答的也是不同問題。
 date: 2026-12-02
 type: feature
+related_guides: egfr-crcl-report-units, uacr-report-a1-a2-a3
 related_indicators: creatinine-egfr
 ---
 

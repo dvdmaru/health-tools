@@ -156,7 +156,7 @@ def prune_stale_article_dirs(art_root: pathlib.Path, keep_slugs: set):
 
 # ---------- 文章渲染 ----------
 
-def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=None, contents=""):
+def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=None, contents="", related=()):
     url = f"{BASE}/articles/{slug}/"
     title = meta.get("title", slug)
     desc = meta.get("subtitle", excerpt)[:300]
@@ -177,6 +177,15 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
             f'<span class="lbl">後一篇 →</span>'
             f'{html_lib.escape(next_nav["meta"].get("title", ""))[:40]}</a>')
     nav_html = f'<div class="art-nav">{"".join(nav_parts)}</div>' if nav_parts else ""
+
+    related_html = ""
+    if related:
+        links = "".join(
+            f'<li><a href="/articles/{html_lib.escape(item["slug"])}/">'
+            f'{html_lib.escape(item["meta"].get("title", item["slug"]))}</a></li>'
+            for item in related
+        )
+        related_html = f'<nav aria-labelledby="related-guides"><h2 id="related-guides" class="sec-h">延伸閱讀</h2><ul>{links}</ul></nav>'
 
     art_node = {
         "@type": "Article", "@id": f"{url}#article",
@@ -210,6 +219,7 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
   <article class="prose">
 {body_html}
   </article>
+  {related_html}
   {nav_html}
   </main>"""
     return hl.page_shell(title, desc, url, jsonld, body, "articles",
@@ -622,7 +632,7 @@ def build():
         excerpt = hl.extract_excerpt(body)
         faq = hl.parse_faq(body)
         converter = md_lib.Markdown(extensions=["extra", "sane_lists",
-            TocExtension(toc_depth="2-2", slugify=slugify_unicode)])
+            TocExtension(toc_depth="2-3", slugify=slugify_unicode)])
         body_html = converter.convert(body)
         contents = (f'<details class="article-contents"><summary>本篇目錄</summary>{converter.toc}</details>'
                     if len(converter.toc_tokens) > 1 else "")
@@ -642,11 +652,14 @@ def build():
 
     articles.sort(key=lambda a: (str(a["meta"].get("date", "")), a["slug"]), reverse=True)
 
+    articles_by_slug = {article["slug"]: article for article in articles}
     for i, a in enumerate(articles):
         prev_nav = articles[i + 1] if i + 1 < len(articles) else None   # 較舊
         next_nav = articles[i - 1] if i > 0 else None                   # 較新
+        related_slugs = [name.strip() for name in a["meta"].get("related_guides", "").split(",")]
+        related = [articles_by_slug[name] for name in related_slugs if name in articles_by_slug and name != a["slug"]]
         html_out = render_article(a["meta"], a["body_html"], a["slug"], a["excerpt"],
-                                  a["faq"], prev_nav=prev_nav, next_nav=next_nav, contents=a["contents"])
+                                  a["faq"], prev_nav=prev_nav, next_nav=next_nav, contents=a["contents"], related=related)
         (a["out_dir"] / "index.html").write_text(html_out, encoding="utf-8")
         print(f"✅ {a['slug']}")
 

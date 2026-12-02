@@ -109,6 +109,30 @@ class ReportSearchDestinations(unittest.TestCase):
 
 
 class RelatedGuideVisibility(unittest.TestCase):
+    def test_withdrawn_article_disappears_from_related_reading(self):
+        builder = _load("related_articles", "scripts/build-articles.py")
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            articles = root / "articles"
+            for slug in ("starting-guide", "follow-up"):
+                directory = articles / slug
+                directory.mkdir(parents=True)
+                (directory / "index.md").write_text(
+                    f"---\ntitle: {slug}\ndate: 2026-12-02\nrelated_guides: follow-up\n---\n\n正文。\n"
+                )
+            (root / "config").mkdir()
+            (root / "templates").symlink_to(ROOT / "templates", target_is_directory=True)
+            output = root / "public"
+            with patch.object(builder, "SRC", articles), patch.object(builder, "PUB", output), patch.object(builder.hl, "ROOT", root):
+                builder.build()
+                page = output / "articles/starting-guide/index.html"
+                self.assertIn('aria-labelledby="related-guides"', page.read_text())
+                self.assertNotIn('aria-labelledby="related-guides"', (output / "articles/follow-up/index.html").read_text())
+                (root / "config/draft-exclude.json").write_text('{"exclude":["follow-up"]}')
+                builder.build()
+                self.assertNotIn('href="/articles/follow-up/"', page.read_text())
+                self.assertNotIn('aria-labelledby="related-guides"', page.read_text())
+
     def test_excluded_guide_has_no_link_on_indicator_page(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)

@@ -3,6 +3,7 @@ title: 尿蛋白的加號和 UACR 的 mg/g，各在記錄什麼？
 subtitle: 從國健署健檢表上的蛋白質欄，到尿液白蛋白與肌酸酐比值，先看檢驗名稱，再看單位的分母。
 date: 2026-11-27
 type: feature
+related_guides: uacr-report-a1-a2-a3
 related_indicators: urine-protein-uacr
 ---
 
