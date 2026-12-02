@@ -1,5 +1,6 @@
 ---
 title: 尿蛋白（試紙）與 UACR
+summary: 尿蛋白試紙常用加號表示結果，UACR 則比較同一份尿液裡的白蛋白與肌酸酐。先讀完整檢驗名稱和單位，再對照該方法的分級與限制。
 indicator_ids: [urine-protein-dipstick, uacr]
 indicator_labels: {urine-protein-dipstick: 尿蛋白（試紙）, uacr: UACR}
 slug: urine-protein-uacr
@@ -7,7 +8,7 @@ topic_ref: "manual"
 criteria_chart_caption: UACR 一條數線，四排分別是 KDIGO 2024、ADA 2026 第 11 章、2022 第 2 型糖尿病臨床照護指引與 2015 臺灣慢性腎臟病臨床診療指引，各排分三段；糖尿病指引那一排的中段寫到 299
 interference_chart_caption: 同一批狀況，本頁各份文件都沒有寫哪一種情況對應偏高、哪一種對應偏低
 status: draft
-updated: 2026-09-30
+updated: 2026-12-02
 sources: [hpa-adult-preventive-form-2026, ada-standards-of-care-ch11-2026, daroc-t2dm-guideline-2022, tw-ckd-clinical-guideline-2015, hpa-ckd-health-manual-2018, kdigo-ckd-guideline-2024, kdigo-ckd-guideline-2012, niddk-assess-urine-albumin]
 ---
 

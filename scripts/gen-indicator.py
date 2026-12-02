@@ -1415,19 +1415,26 @@ FOOT_LINE = "本站不提供診斷或治療建議。頁面整理的是各機構�
 
 def render_page(meta: dict, h1: str, sections: list, crit: list, hist: list,
                 intf: list, errata: list, mf: dict, ids: list, labels: dict,
-                slug: str, published: bool, any_row_ids: set = None) -> str:
+                slug: str, published: bool, any_row_ids: set = None, guides=()) -> str:
     # any_row_ids＝這頁 criteria 檔裡「任何 category」出現過的 indicator_id（crit 只收
     # TABLE_CATEGORIES 列，看不出某指標是完全沒列、還是只有定義類的列）。沒傳＝空集合，
     # 行為同舊版：TABLE 列為零的指標一律中止。
     url = f"{hl.BASE}/indicators/{slug}/"
     title = meta.get("title", h1)
-    desc = (sections[0][1][0] if sections[0][1] else "")[:120]
+    desc = meta.get("summary") or (sections[0][1][0] if sections[0][1] else "")[:120]
     multi = len(ids) > 1
     plain_ids = [key for key in ids if key in hl.PLAIN_GUIDES]
 
     shortcuts = [(1, "判準對照"), (4, "回診提問"), (5, "來源與版本")]
     jump_links = "".join(f'<a href="#read-section-{i}">{label}</a>' for i, label in shortcuts if i < len(sections))
-    blocks = [f'<nav class="indicator-shortcuts" aria-label="跳到本頁段落">{jump_links}</nav>']
+    blocks = []
+    if meta.get("summary"):
+        blocks.append(f'<p class="pg-sub">{esc(meta["summary"])}</p>')
+    if guides:
+        links = "".join(f'<li><a href="/articles/{esc(guide["slug"])}/">{esc(guide["title"])}</a></li>'
+                        for guide in guides)
+        blocks.append(f'<nav aria-labelledby="related-guides"><h2 class="sec-h" id="related-guides">相關閱讀指南</h2><ul>{links}</ul></nav>')
+    blocks.append(f'<nav class="indicator-shortcuts" aria-label="跳到本頁段落">{jump_links}</nav>')
     for i, (head, paras) in enumerate(sections):
         blocks.append(f'<h2 class="sec-h" id="read-section-{i}">{esc(head)}</h2>')
         if i == 1:                                   # ② 各機構判準並列
@@ -1618,6 +1625,13 @@ def build(slugs=None, out_root=None, parts_dir=None, llms_path=None, published=N
         print("ℹ️  articles/indicators/ 沒有正文檔，未生成任何指標頁。")
         return []
 
+    guides_by_topic = {}
+    for _, guide, _ in hl.article_sources(ROOT / "articles"):
+        for topic in guide.get("related_indicators", "").split(","):
+            if topic.strip():
+                guides_by_topic.setdefault(topic.strip(), []).append(guide)
+    for guides in guides_by_topic.values():
+        guides.sort(key=lambda guide: (guide.get("date", ""), guide["slug"]), reverse=True)
     pages, titles = [], {}
     for f in files:
         meta, h1, sections = parse_article(f)
@@ -1657,7 +1671,8 @@ def build(slugs=None, out_root=None, parts_dir=None, llms_path=None, published=N
         errata = [e for e in errata_all if e["slug"] == slug]
         html_out = render_page(meta, h1, sections, crit, hist, intf, errata, mf,
                                ids, labels, slug, published,
-                               any_row_ids={r["indicator_id"] for r in crit_raw})
+                               any_row_ids={r["indicator_id"] for r in crit_raw},
+                               guides=guides_by_topic.get(slug, ()))
         out_dir = out_root / "indicators" / slug
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(html_out, encoding="utf-8")

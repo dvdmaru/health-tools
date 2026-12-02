@@ -5,6 +5,7 @@ lede: 健檢驗這兩項，是想知道肝細胞有沒有受傷的跡象。平�
 date: 2026-11-27
 updated: 2026-11-29
 type: feature
+related_indicators: ast-alt
 ---
 
 <span id="兩種酵素分布在哪裡"></span>

@@ -1,10 +1,11 @@
 ---
 title: 血脂四項（總膽固醇／LDL-C／HDL-C／三酸甘油酯）
+summary: 血脂報告常見總膽固醇、低密度膽固醇（LDL-C）、高密度膽固醇（HDL-C）和三酸甘油酯（TG）。四項分開讀，確認是哪一列，再看該分級用於哪些人。
 indicator_ids: [total-chol, ldl-c, hdl-c, tg]
 indicator_labels: {total-chol: 總膽固醇, ldl-c: LDL-C, hdl-c: HDL-C, tg: 三酸甘油酯}
 slug: lipids
 status: draft
-updated: 2026-08-28
+updated: 2026-12-02
 sources: [nhlbi-ncep-atp3-executive-summary-2001, nhlbi-ncep-atp3-final-report-2002, medlineplus-cholesterol-levels, acc-aha-blood-cholesterol-guideline-2018, tas-taiwan-lipid-primary-prevention-2022, tas-taiwan-lipid-high-risk-2017, tas-taiwan-lipid-focused-update-2022, jama-blood-cholesterol-synopsis-2019, ades-2013-acc-aha-cholesterol-commentary-2014, hpa-metabolic-syndrome-topic-page, hpa-adult-preventive-care]
 ---
 

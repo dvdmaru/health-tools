@@ -20,6 +20,7 @@ import re
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -107,6 +108,21 @@ class ReportSearchDestinations(unittest.TestCase):
                     self.assertIn(f'id="{fragment}"', page, href)
 
 
+class RelatedGuideVisibility(unittest.TestCase):
+    def test_excluded_guide_has_no_link_on_indicator_page(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            (root / "config").mkdir()
+            (root / "templates").symlink_to(ROOT / "templates", target_is_directory=True)
+            excluded = "kidney-report-creatinine-egfr"
+            (root / "config/draft-exclude.json").write_text(json.dumps({"exclude": [excluded]}))
+            with patch.object(gen.hl, "ROOT", root):
+                _, output, _, _ = build_into(root, published=True)
+            page = (output / "indicators/creatinine-egfr/index.html").read_text()
+            self.assertNotIn(f'href="/articles/{excluded}/"', page)
+            self.assertIn('href="/articles/egfr-report-formula/"', page)
+
+
 class CardsMirrorTheSourceCorpus(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
@@ -180,11 +196,11 @@ class CardsMirrorTheSourceCorpus(unittest.TestCase):
         single = next(c for c in self.cards if len(c["labels"]) == 1)
         self.assertEqual([single["title"]], single["labels"])
 
-    def test_description_comes_from_the_first_section_first_paragraph(self):
+    def test_description_matches_the_indicator_summary(self):
         for c in self.cards:
-            _, _, sections = gen.parse_article(SRC_DIR / f"{c['slug']}.md")
+            meta, _, sections = gen.parse_article(SRC_DIR / f"{c['slug']}.md")
             with self.subTest(slug=c["slug"]):
-                self.assertTrue(sections[0][1][0].startswith(c["desc"][:60]))
+                self.assertEqual(c["desc"], meta.get("summary") or idx._clip(sections[0][1][0]))
 
     def test_every_card_links_to_a_page_that_was_actually_generated(self):
         for c in self.cards:

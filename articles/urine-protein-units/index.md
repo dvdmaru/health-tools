@@ -3,6 +3,7 @@ title: 尿蛋白的加號和 UACR 的 mg/g，各在記錄什麼？
 subtitle: 從國健署健檢表上的蛋白質欄，到尿液白蛋白與肌酸酐比值，先看檢驗名稱，再看單位的分母。
 date: 2026-11-27
 type: feature
+related_indicators: urine-protein-uacr
 ---
 
 國民健康署 115 年 5 月版成人預防保健服務檢查紀錄結果表，在「尿液檢查」下列了一行「蛋白質」。這一項有兩種填法：定性可勾「－」、「+/－」或不同數目的加號；定量則填數值，表單印的單位是 mg/dl。表上註明兩種填法擇一。[國健署檢查紀錄結果表（PDF）](https://www.hpa.gov.tw/Pages/ashx/GetFile.ashx?lang=c&type=1&sid=44a2f553a9dc43b6aeea1057b83c1e13)

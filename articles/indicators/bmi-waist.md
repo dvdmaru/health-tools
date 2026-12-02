@@ -1,10 +1,11 @@
 ---
 title: 身體質量指數（BMI）與腰圍
+summary: BMI 由身高與體重算出，腰圍是用皮尺量出的長度。在台灣成人健檢報告上，這兩欄各有用途；讀腰圍時要看量的位置、單位和表格適用的對象。
 indicator_ids: [bmi, waist]
 indicator_labels: {bmi: BMI, waist: 腰圍}
 slug: bmi-waist
 status: draft
-updated: 2026-08-28
+updated: 2026-12-02
 sources: [hpa-adult-healthy-body-weight-standard, hpa-overweight-obesity-about, hpa-metabolic-syndrome-topic-page, hpa-adult-preventive-care, who-asia-pacific-obesity-2000, who-trs894-obesity-report-2000, who-waist-circumference-report-2011, nhlbi-practical-guide-obesity-2000, nhlbi-ncep-atp3-executive-summary-2001, idf-metabolic-syndrome-consensus-2006, who-asian-bmi-lancet-summary-2004, hpa-waist-circumference-press-release-2022, hpa-waist-measurement-press-release-2026]
 ---
 

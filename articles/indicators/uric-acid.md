@@ -1,10 +1,11 @@
 ---
 title: 血中尿酸（Uric acid）
+summary: 這一項測量血液裡的尿酸濃度。一筆偏高還不能確定關節痛是不是痛風。這頁並列各份文件的用途，讓你區分院所標記、定義和後續檢查的條件。
 indicator_id: uric-acid
 slug: uric-acid
 criteria_chart_caption: 診斷線只有 7.0 一條，台灣與日本共用；台灣的 7.0 到 8.0 是要不要進一步檢查的分流
 status: draft
-updated: 2026-08-28
+updated: 2026-12-02
 sources: [tra-gout-hyperuricemia-guideline-2016, tra-gout-hyperuricemia-guideline-2007, hpa-adult-preventive-care, jsgna-hyperuricemia-gout-guideline-2019, acr-gout-guideline-2020, eular-gout-recommendations-2016, medlineplus-uric-acid-test]
 ---
 

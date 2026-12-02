@@ -3,6 +3,7 @@ title: 健檢報告的參考區間和指引分級，各在回答什麼問題？
 subtitle: 用 GOT 的研究摘要和腎絲球過濾率的分級表，練習從一段數字找到它的用途、對象和出處。
 date: 2026-11-28
 type: feature
+related_indicators: ast-alt, creatinine-egfr
 ---
 
 在國健署成人預防保健的空白表單上，AST（GOT）後面印著「參考值」，括號裡留白。往下看，腎絲球過濾率（eGFR）那一行留了填寫結果的位置，旁邊印有單位。要理解這兩欄，得分開問：GOT 的參考區間是從哪些人的檢驗結果算出來的？腎臟指引又用什麼規則把過濾率分級？[國健署表單，115 年 5 月版附表六之四，PDF 第 7 頁](https://www.hpa.gov.tw/Pages/ashx/GetFile.ashx?lang=c&type=1&sid=44a2f553a9dc43b6aeea1057b83c1e13#page=7)

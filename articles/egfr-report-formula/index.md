@@ -3,6 +3,7 @@ title: 兩年的 eGFR 報告，怎麼查各自用了哪條公式？
 subtitle: 把兩張報告的檢查日期、eGFR 數值和計算方式分開讀。國健署的表單曾在同一頁印出兩條公式，日期只能幫忙找版本。
 date: 2026-11-28
 type: feature
+related_indicators: creatinine-egfr
 ---
 
 把兩張健檢報告放在一起，先各自找到「腎絲球過濾率（eGFR）」那一行。數值旁的單位說明結果怎麼表示。要查結果怎麼算，還要找「計算方式」或「公式」的註記。在國健署的《健康署成人預防保健服務檢查紀錄結果表單》上，同樣是 eGFR，舊版和新版把公式印在不同的位置。[並排看四版國健署表單](/indicators/creatinine-egfr/#egfr-form-versions)
