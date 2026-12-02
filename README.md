@@ -213,7 +213,13 @@ CI 對 exit 1／2 用 label `source-drift` 找開著的 issue，有就貼新報�
 
 ## 部署方式
 
-Cloudflare Workers static assets ＋ custom domain，與姊妹站同一套：
+Cloudflare Workers 在每次請求時，依伺服器時間選擇已到期的靜態版本。首頁、指標、文章、RSS、sitemap 與 llms.txt 同時換版。
+
+一般部署指令會先執行 `scripts/build-scheduled-editions.py`。它讀取 `config/guide-releases.json`，依序在隔離的工作目錄執行既有五支生成器。每一期保留其他草稿的排除規則，並以核准稿件的公開時間決定本批可見文章。請用已安裝本站 Markdown 相依套件的 Python 執行。
+
+排程稿優先讀 `articles/<slug>/index.md`，其次讀 `.audit/2026-12-03-five-guides/approved/<slug>.md`。原稿保存在發布端。從另一份 checkout 重建時，以 `HEALTH_GUIDE_SOURCE_DIR` 指向存放核准 Markdown 原稿的本機目錄。未到期文章需符合排程記錄的 SHA-256，缺原稿或比對失敗便中止部署。已到期且正本已收進 Git 的文章可以正常修訂。
+
+本機單跑 `python3 scripts/build-scheduled-editions.py` 即可在 `.scheduled-health/routes.json` 對照各期的正式路徑，對應位元組位於 `.scheduled-health/assets/objects/`。這些工作檔均不納入 Git。正式網域、workers.dev 和版本預覽都使用同一支 Worker，只開放當期清單中的公開路徑。
 
 ```bash
 CLOUDFLARE_API_TOKEN=$(cat ~/.config/cloudflare/<token 檔>) \
