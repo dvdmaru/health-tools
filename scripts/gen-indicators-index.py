@@ -131,10 +131,7 @@ def collect_cards(src_dir=None, criteria_dir=None) -> list:
             "n_orgs": len({r["org"] for r in rows}),
             "n_sources": len(meta["sources"]),
             "last_year": max(years) if years else None,
-            # 與 gen-indicator.py render_page() 的 desc 同一來源：第①段第一段前 120 字。
-            # 被截斷時補刪節號：卡片上的字是給人讀的，斷在句中而不標，讀起來像
-            # 原文就寫到那裡為止。截點與長度不變，只多一個「還有下文」的記號。
-            "desc": _clip(sections[0][1][0] if sections[0][1] else ""),
+            "desc": meta.get("summary") or _clip(sections[0][1][0] if sections[0][1] else ""),
         })
 
     cards.sort(key=lambda c: c["slug"])

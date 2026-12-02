@@ -1,12 +1,13 @@
 ---
 title: 腎功能指數 肌酸酐／eGFR
+summary: 腎功能指數常見兩行。血清肌酸酐是抽血驗出的數值，eGFR 是用公式估計腎臟的過濾能力。這裡可以對照兩行的單位、eGFR 分期的適用條件和不同年份的表單。
 indicator_ids: [creatinine, egfr]
 indicator_labels: {creatinine: 肌酸酐, egfr: eGFR（腎絲球過濾率）}
 slug: creatinine-egfr
 topic_ref: "manual"
 criteria_chart_caption: eGFR 一條數線，上排是 KDIGO 2024 的區段，下排是國健署分期表的區段，兩排所列的數字端點相同
 status: draft
-updated: 2026-11-28
+updated: 2026-12-02
 sources: [hpa-adult-preventive-form-2024-12, hpa-adult-preventive-form-2025-07, hpa-adult-preventive-form-2026-02, hpa-adult-preventive-form-2026, mohw-ckd-press-release-2015, medlineplus-gfr-test, medlineplus-creatinine-test, kdigo-ckd-guideline-2024, hpa-ckd-stage-criteria, hpa-egfr-ckd-epi-letter-2026, kdoqi-ckd-guideline-2002, kdigo-ckd-guideline-2012, nkf-asn-egfr-task-force-2021, niddk-gfr-equations]
 ---
 

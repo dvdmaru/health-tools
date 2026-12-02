@@ -1,12 +1,13 @@
 ---
 title: 糖化血色素與血糖（HbA1c／空腹血糖／OGTT 2 小時血糖／隨機血糖）
+summary: 空腹血糖看空腹抽血當下，糖化血色素（HbA1c）反映過去約三個月的平均血糖。先核對名稱、單位和採檢註記，再查對應的篩檢或診斷條件。
 indicator_ids: [hba1c, fpg, ogtt-2h, random-glucose]
 indicator_labels: {hba1c: 糖化血色素, fpg: 空腹血糖, ogtt-2h: OGTT 2 小時血糖, random-glucose: 隨機血糖}
 slug: hba1c
 topic_ref: "manual"
 criteria_chart_caption: 四個指標的糖尿病線各家數字相同，數字分開的地方在線以下
 status: draft
-updated: 2026-09-10
+updated: 2026-12-02
 sources: [medlineplus-a1c-test, hpa-diabetes-handbook-2003, hpa-adult-preventive-care, ada-standards-of-care-2026, who-hba1c-diagnosis-2011, hpa-diabetes-topic-page, hpa-blood-sugar-4-tips-2025, daroc-t2dm-guideline-2022, ada-followup-report-2003, iec-a1c-report-2009, ada-standards-of-care-2010, who-diabetes-diagnosis-2006]
 ---
 

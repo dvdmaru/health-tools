@@ -405,6 +405,16 @@ def parse_frontmatter(text: str):
     return meta, text[m.end():]
 
 
+def article_sources(directory):
+    excludes_file = ROOT / "config/draft-exclude.json"
+    excluded = set(json.loads(excludes_file.read_text(encoding="utf-8")).get("exclude", [])) if excludes_file.exists() else set()
+    for path in sorted(directory.glob("*/index.md")):
+        meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+        slug = meta.setdefault("slug", path.parent.name)
+        if slug not in excluded:
+            yield path.parent, meta, body
+
+
 def strip_h1(body: str) -> str:
     return re.sub(r"^#\s+.*\n+", "", body, count=1)
 
@@ -530,7 +540,7 @@ def faq_html(pairs) -> str:
 
 
 def page_shell(title: str, desc: str, canonical: str, jsonld: str, body: str,
-               active: str, extra_css: str = "", og_image: str = "") -> str:
+               active: str, extra_css: str = "", og_image: str = "", og_type: str = "website") -> str:
     """資料頁／列表頁共用外殼（文章頁另有 render；共用 tokens／站頭／站尾／主題）。"""
     og_img = ""
     if og_image:
@@ -548,10 +558,11 @@ def page_shell(title: str, desc: str, canonical: str, jsonld: str, body: str,
 <meta name="description" content="{html_lib.escape(desc)}">
 <meta property="og:title" content="{html_lib.escape(title)}">
 <meta property="og:description" content="{html_lib.escape(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{html_lib.escape(og_type)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="{SITE['org_name']}">
 <meta property="og:locale" content="zh_TW">
+<link rel="alternate" type="application/rss+xml" title="{html_lib.escape(SITE['feed_channel_title'])}" href="{BASE}/feed.xml">
 {og_img}<link rel="canonical" href="{canonical}">
 {jsonld}
 {FONTS_HTML}

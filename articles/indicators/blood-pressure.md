@@ -1,10 +1,11 @@
 ---
 title: 血壓（收縮壓 SBP／舒張壓 DBP）
+summary: 血壓兩個數字依序是收縮壓（SBP）和舒張壓（DBP），單位都是 mmHg。對照血壓標準時，先分清楚是健檢現場的單次讀數，還是家中多次量測的紀錄。
 indicator_ids: [sbp, dbp]
 indicator_labels: {sbp: 收縮壓, dbp: 舒張壓}
 slug: blood-pressure
 status: draft
-updated: 2026-08-28
+updated: 2026-12-02
 sources: [hpa-hypertension-topic-page, ths-tsoc-hypertension-guideline-2022, nhlbi-high-blood-pressure-page, medlineplus-high-blood-pressure, who-hypertension-pharmacotherapy-guideline-2021, nhlbi-jnc7-full-report-2004, jnc8-hypertension-guideline-2014, acc-aha-hypertension-guideline-2017, aha-acc-hypertension-guideline-2025, hpa-metabolic-syndrome-topic-page, hpa-home-bp-722-press-release-2025, mohw-hypertension-722-press-release-2023]
 ---
 

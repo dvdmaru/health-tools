@@ -1,12 +1,13 @@
 ---
 title: 肝功能指數 GOT／GPT（AST／ALT）
+summary: 肝功能報告上的 GOT 是 AST，GPT 是 ALT。先核對同一列的名稱和院所參考範圍，再看哪些情形會影響結果，以及一次偏高能告訴你什麼。
 indicator_ids: [ast, alt]
 indicator_labels: {ast: GOT（AST）, alt: GPT（ALT）}
 slug: ast-alt
 topic_ref: "manual"
 criteria_chart_caption: GOT、GPT 各一條數線，畫的是 IFCC 的區間與肝病防治學術基金會會刊的 40 U/L；GPT 那條的 IFCC 分成女、男兩條，出自同一份文件依性別分列
 status: draft
-updated: 2026-09-10
+updated: 2026-12-02
 sources: [hpa-adult-preventive-form-2026, medlineplus-ast-test, medlineplus-alt-blood-test, liverorg-journal-72-2015, livertox-severity-grading-2019, ifcc-aminotransferase-ri-2010, acg-abnormal-liver-chemistries-2017, aasld-hbv-guidance-2018, easl-hbv-cpg-2017]
 ---
 

@@ -42,13 +42,6 @@ SITE = hl.SITE
 FEED_MAX = 20
 
 
-def load_draft_excludes() -> set:
-    p = ROOT / "config" / "draft-exclude.json"
-    if not p.exists():
-        return set()
-    return set(json.loads(p.read_text(encoding="utf-8")).get("exclude", []))
-
-
 INDEX_CSS = """
 .idx-card { display:block; border:1px solid var(--line); border-radius: var(--radius);
   padding: 18px 20px; margin-bottom: 14px; text-decoration:none; background: var(--surface); }
@@ -191,7 +184,7 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
         "datePublished": meta.get("date", ""),
         "dateModified": (meta.get("updated") or meta.get("date", "")),
         "inLanguage": "zh-Hant", "mainEntityOfPage": url,
-        "author": {"@type": "Organization", "name": SITE["org_name"]},
+        "author": {"@id": f"{BASE}/#org"},
         "publisher": {"@id": f"{BASE}/#org"},
         "isAccessibleForFree": True,
     }
@@ -202,10 +195,15 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
         hl.breadcrumb_node([("首頁", f"{BASE}/"), ("文章", f"{BASE}/articles/"), (title, url)]),
         hl.faq_node(faq, url)])
 
+    date = html_lib.escape(meta.get("date", ""))
+    updated = html_lib.escape(meta.get("updated", ""))
+    dates = f'<time datetime="{date}">{_date_disp(date)}</time>'
+    if updated and updated != date:
+        dates += f' <span>更新於 <time datetime="{updated}">{_date_disp(updated)}</time></span>'
     body = f"""  <main>
   <div class="art-kicker">{_kicker(meta)}</div>
   <h1 class="art-h1">{html_lib.escape(title)}</h1>
-  <div class="art-meta"><span>{_date_disp(meta.get('date', ''))}</span><span>{SITE['org_name']}</span></div>
+  <div class="art-meta">{dates}<span>{SITE['org_name']}</span></div>
   {cover_html}
   {lede_html}
   {contents}
@@ -215,7 +213,7 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
   {nav_html}
   </main>"""
     return hl.page_shell(title, desc, url, jsonld, body, "articles",
-                         extra_css="", og_image=cover)
+                         extra_css="", og_image=cover, og_type="article")
 
 
 # ---------- 首頁／文章索引 ----------
@@ -493,7 +491,7 @@ def render_home(articles):
 def render_articles_index(articles):
     cards = "\n".join(_idx_card(a) for a in articles) or _EMPTY_HTML
     title = "健檢報告閱讀指南"
-    desc = "從健檢表上的項目名稱與單位，對照原始文件的寫法。"
+    desc = "從報告上的名稱找到閱讀指南，分清楚檢驗結果、單位和院所參考範圍。每篇附原始文件，可接著查指標或整理回診問題。"
     body = f"""  <main>
   <h1 class="pg-h1">{html_lib.escape(title)}</h1>
   <p class="pg-sub">{html_lib.escape(desc)}</p>
@@ -501,6 +499,11 @@ def render_articles_index(articles):
   </main>"""
     jsonld = hl.graph_ld([
         hl.org_node(), hl.website_node(),
+        {"@type": "CollectionPage", "@id": f"{BASE}/articles/#page", "url": f"{BASE}/articles/",
+         "name": title, "description": desc, "isPartOf": {"@id": f"{BASE}/#website"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": position, "url": f"{BASE}/articles/{article['slug']}/",
+              "name": article["meta"].get("title", article["slug"])} for position, article in enumerate(articles, 1)]}},
         hl.breadcrumb_node([("首頁", f"{BASE}/"), (title, f"{BASE}/articles/")])])
     return hl.page_shell(title, desc, f"{BASE}/articles/", jsonld, body, "articles",
                          extra_css=INDEX_CSS)
@@ -560,10 +563,11 @@ def render_llms_txt(articles):
     art_lines = "\n".join(
         f"- [{a['meta'].get('title', a['slug'])}]({BASE}/articles/{a['slug']}/)"
         + (f"（{a['meta']['date']}）" if a["meta"].get("date") else "")
-        for a in articles[:10]) or "- （尚未發布內容頁）"
+        + (f"：{a['meta']['subtitle']}" if a["meta"].get("subtitle") else "")
+        for a in articles) or "- （尚未發布內容頁）"
     return f"""# 健檢數據誌（health.twtools.cc）— 健康檢查指標判準整理
 
-> {SITE['website_desc']}。整理健康檢查報告上常見指標的判準值，並列不同機構的數字，每一列標註機構、文件名稱、版本與頁碼，引句可回查原始文件。內容以繁體中文撰寫，面向台灣讀者。
+> {SITE['website_desc']} 整理健康檢查報告上常見指標的判準值，並列不同機構的數字，每一列標註機構、文件名稱、版本與頁碼，引句可回查原始文件。內容以繁體中文撰寫，面向台灣讀者。
 
 本站為獨立經營的資訊站，與各判準發布機構均無關聯或授權關係。內容僅供資訊參考，不構成醫療建議、診斷或治療指示。
 
@@ -608,40 +612,29 @@ def build():
     if hl.PUBLISHED:
         (PUB / "assets").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "templates/report-desk.webp", PUB / "assets/report-desk.webp")
-    draft_excludes = load_draft_excludes()
     articles = []
-    if SRC.exists():
-        for d in sorted(SRC.iterdir()):
-            article_path = d / "index.md"
-            if not d.is_dir() or not article_path.exists():
-                continue
-            text = article_path.read_text(encoding="utf-8")
-            meta, body = hl.parse_frontmatter(text)
-            meta.setdefault("slug", d.name)
-            slug = meta["slug"]
-            if slug in draft_excludes:
-                print(f"⏭  skip draft (pending review, excluded): {slug}")
-                continue
-            if md_lib is None:
-                print("❌ 需要 markdown 套件才能渲染文章：pip install markdown", file=sys.stderr)
-                sys.exit(1)
-            body = hl.strip_h1(body)
-            excerpt = hl.extract_excerpt(body)
-            faq = hl.parse_faq(body)
-            converter = md_lib.Markdown(extensions=["extra", "sane_lists",
-                TocExtension(toc_depth="2-2", slugify=slugify_unicode)])
-            body_html = converter.convert(body)
-            contents = (f'<details class="article-contents"><summary>本篇目錄</summary>{converter.toc}</details>'
-                        if len(converter.toc_tokens) > 1 else "")
-            body_html = (body_html.replace("<table>", '<div class="prose-tblwrap"><table>')
-                                  .replace("</table>", "</table></div>"))
-            out_dir = PUB / "articles" / slug
-            out_dir.mkdir(parents=True, exist_ok=True)
-            for asset in sorted(d.iterdir()):
-                if asset.is_file() and asset.suffix != ".md":
-                    shutil.copy2(asset, out_dir / asset.name)
-            articles.append({"slug": slug, "meta": meta, "excerpt": excerpt,
-                             "faq": faq, "body_html": body_html, "contents": contents, "out_dir": out_dir})
+    for d, meta, body in hl.article_sources(SRC):
+        slug = meta["slug"]
+        if md_lib is None:
+            print("❌ 需要 markdown 套件才能渲染文章：pip install markdown", file=sys.stderr)
+            sys.exit(1)
+        body = hl.strip_h1(body)
+        excerpt = hl.extract_excerpt(body)
+        faq = hl.parse_faq(body)
+        converter = md_lib.Markdown(extensions=["extra", "sane_lists",
+            TocExtension(toc_depth="2-2", slugify=slugify_unicode)])
+        body_html = converter.convert(body)
+        contents = (f'<details class="article-contents"><summary>本篇目錄</summary>{converter.toc}</details>'
+                    if len(converter.toc_tokens) > 1 else "")
+        body_html = (body_html.replace("<table>", '<div class="prose-tblwrap"><table>')
+                              .replace("</table>", "</table></div>"))
+        out_dir = PUB / "articles" / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for asset in sorted(d.iterdir()):
+            if asset.is_file() and asset.suffix != ".md":
+                shutil.copy2(asset, out_dir / asset.name)
+        articles.append({"slug": slug, "meta": meta, "excerpt": excerpt,
+                         "faq": faq, "body_html": body_html, "contents": contents, "out_dir": out_dir})
 
     # 真下架：曾上線後改回草稿或整篇移除的文章，輸出目錄必須刪掉——
     # 只從 index／sitemap 拿掉不算下架，知道網址的人仍讀得到。
