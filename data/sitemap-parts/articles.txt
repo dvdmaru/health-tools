@@ -1,6 +1,9 @@
 https://health.twtools.cc/
 https://health.twtools.cc/articles/
+https://health.twtools.cc/articles/uacr-report-a1-a2-a3/
+https://health.twtools.cc/articles/lipid-report-tcho-ldl/
 https://health.twtools.cc/articles/kidney-report-creatinine-egfr/
+https://health.twtools.cc/articles/egfr-crcl-report-units/
 https://health.twtools.cc/articles/blood-pressure-report-sbp-dbp/
 https://health.twtools.cc/articles/adult-waist-bmi-report/
 https://health.twtools.cc/articles/reference-interval-and-classification/

@@ -3,6 +3,7 @@ title: 兩年的 eGFR 報告，怎麼查各自用了哪條公式？
 subtitle: 把兩張報告的檢查日期、eGFR 數值和計算方式分開讀。國健署的表單曾在同一頁印出兩條公式，日期只能幫忙找版本。
 date: 2026-11-28
 type: feature
+related_guides: egfr-crcl-report-units
 related_indicators: creatinine-egfr
 ---
 

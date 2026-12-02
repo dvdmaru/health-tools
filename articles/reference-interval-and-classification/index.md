@@ -3,6 +3,7 @@ title: 健檢報告的參考區間和指引分級，各在回答什麼問題？
 subtitle: 用 GOT 的研究摘要和腎絲球過濾率的分級表，練習從一段數字找到它的用途、對象和出處。
 date: 2026-11-28
 type: feature
+related_guides: lipid-report-tcho-ldl
 related_indicators: ast-alt, creatinine-egfr
 ---
 
