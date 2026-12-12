@@ -24,6 +24,36 @@
       "slug": "uric-acid-high-report",
       "at": "2026-12-08T10:00:00+08:00",
       "sha256": "cc5ce39fdd76934035b238dc6ec614c8638094b75b8124e02717c3543d2469e4"
+    },
+    {
+      "slug": "egfr-95-g1-g2",
+      "at": "2026-12-16T10:30:00+08:00",
+      "sha256": "33e5b3bbd39473588b2c93a680615b3516ddcdaaeb8862f5e5bf7379be012463"
+    },
+    {
+      "slug": "ldl-direct-calculated",
+      "at": "2026-12-23T10:30:00+08:00",
+      "sha256": "be1943992767f0679695edd5288a68171d06abd2d7e8131cfcbdfa4ff059cbd3"
+    },
+    {
+      "slug": "metabolic-syndrome-five-items",
+      "at": "2026-12-30T10:30:00+08:00",
+      "sha256": "00b69fbd66e92a9e817661acd5663dbffe324ad3cc838d48d8abf9420ce4784e"
+    },
+    {
+      "slug": "upcr-uacr-mg-gcr",
+      "at": "2027-01-06T10:30:00+08:00",
+      "sha256": "f98d73d1e8886e40fb54d8c08d24d9a9d0572114ccd0a739c100e6a3c69d7bab"
+    },
+    {
+      "slug": "triglycerides-fasting-report",
+      "at": "2027-01-13T10:30:00+08:00",
+      "sha256": "2e5c937757a6ad06981432a34e6aef07f91ae7c6536453bde3e2c48e2c34591e"
+    },
+    {
+      "slug": "clinic-home-blood-pressure",
+      "at": "2027-01-20T10:30:00+08:00",
+      "sha256": "82bdb922b79f9b020a9e37b6943238a2ef5a125d1f6baa5de7fc127a87529760"
     }
   ]
 }

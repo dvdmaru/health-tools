@@ -42,8 +42,14 @@ def approved_source(root, release):
     slug = release["slug"]
     relative = pathlib.Path("articles") / slug / "index.md"
     public_source = root / relative
-    source_dir = pathlib.Path(os.getenv("HEALTH_GUIDE_SOURCE_DIR") or root / ".audit/2026-12-03-five-guides/approved")
+    configured = os.getenv("HEALTH_GUIDE_SOURCE_DIR")
+    source_dir = pathlib.Path(configured) if configured else root / ".audit/approved-guides"
     staging = source_dir / (slug + ".md")
+    # The first release predates the shared local manuscript directory.
+    if not configured and not staging.exists():
+        original = root / ".audit/2026-12-03-five-guides/approved" / staging.name
+        if original.is_file():
+            staging = original
     if public_source.is_file():
         source = public_source
     elif staging.is_file():

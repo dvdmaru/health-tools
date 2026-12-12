@@ -32,6 +32,8 @@ class ScheduledEditionsTest(unittest.TestCase):
                 article = (f"---\ntitle: Fixture {day}\ndate: 2099-02-0{day}\n"
                            f"published_at: 2099-02-0{day}T10:00:00+08:00\nrelated_indicators: blood-pressure\n---\n\nFixture body {day}.\n").encode()
                 path = root / ".audit/2026-12-03-five-guides/approved" / (slug + ".md")
+                if day > 2:
+                    path = root / ".audit/approved-guides" / (slug + ".md")
                 if day == 1:
                     path = root / "articles" / slug / "index.md"
                 path.parent.mkdir(parents=True, exist_ok=True)
