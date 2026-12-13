@@ -31,9 +31,19 @@
       "sha256": "33e5b3bbd39473588b2c93a680615b3516ddcdaaeb8862f5e5bf7379be012463"
     },
     {
+      "slug": "serum-creatinine-units",
+      "at": "2026-12-19T10:30:00+08:00",
+      "sha256": "f2c5962668b433f6e3dc390edb246bf67d78f248f387acc4abbb74faf5bd1e45"
+    },
+    {
       "slug": "ldl-direct-calculated",
       "at": "2026-12-23T10:30:00+08:00",
       "sha256": "be1943992767f0679695edd5288a68171d06abd2d7e8131cfcbdfa4ff059cbd3"
+    },
+    {
+      "slug": "non-hdl-cholesterol",
+      "at": "2026-12-26T10:30:00+08:00",
+      "sha256": "d09efe6b26a39026545a08d3461b34a0b7e96120c2ab3c84e9a5a92024e4efee"
     },
     {
       "slug": "metabolic-syndrome-five-items",
@@ -41,9 +51,19 @@
       "sha256": "00b69fbd66e92a9e817661acd5663dbffe324ad3cc838d48d8abf9420ce4784e"
     },
     {
+      "slug": "waist-measurement-site",
+      "at": "2027-01-02T10:30:00+08:00",
+      "sha256": "81752b17163d0abccace156089513dbc4e5ddf248d560769b6e0eee5e65a820f"
+    },
+    {
       "slug": "upcr-uacr-mg-gcr",
       "at": "2027-01-06T10:30:00+08:00",
       "sha256": "f98d73d1e8886e40fb54d8c08d24d9a9d0572114ccd0a739c100e6a3c69d7bab"
+    },
+    {
+      "slug": "urine-protein-trace",
+      "at": "2027-01-09T10:30:00+08:00",
+      "sha256": "ef2384b1fd7dfd15904bedeff464d3e14f0863d6b79d98358024e489ec1423b6"
     },
     {
       "slug": "triglycerides-fasting-report",
@@ -51,9 +71,19 @@
       "sha256": "2e5c937757a6ad06981432a34e6aef07f91ae7c6536453bde3e2c48e2c34591e"
     },
     {
+      "slug": "hba1c-eag-units",
+      "at": "2027-01-16T10:30:00+08:00",
+      "sha256": "e6cf1e108975925a595a4ebed9ab7eeae57c41472c73746056fa910fa67a4090"
+    },
+    {
       "slug": "clinic-home-blood-pressure",
       "at": "2027-01-20T10:30:00+08:00",
       "sha256": "82bdb922b79f9b020a9e37b6943238a2ef5a125d1f6baa5de7fc127a87529760"
+    },
+    {
+      "slug": "blood-pressure-722-log",
+      "at": "2027-01-23T10:30:00+08:00",
+      "sha256": "483e71aedc5cf14ace0df640e5880c43ae33c4c0068fe831387a1a8ab3c7d994"
     }
   ]
 }
