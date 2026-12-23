@@ -68,6 +68,19 @@ class PageEvents(unittest.TestCase):
                     if rel != "scripts/gen-indicator.py" and "vloc-input" in text]
         self.assertEqual([], watchers)
 
+    def test_csp_lets_ga4_receive_but_not_ad_hosts(self):
+        """2026-12-24：事件有觸發、CSP 卻擋掉 analytics.google.com，GA4 收不到。
+
+        `*.analytics.google.com` 不含 `analytics.google.com` 本身，兩個都要列。
+        """
+        text = (ROOT / "public-health/_headers").read_text(encoding="utf-8")
+        hosts = re.search(r"(?m)^\s+Content-Security-Policy:.*?connect-src ([^;]+);", text)[1].split()
+        for host in ("https://*.google-analytics.com", "https://analytics.google.com",
+                     "https://*.analytics.google.com"):
+            self.assertIn(host, hosts)
+        self.assertEqual([], [h for h in hosts if "doubleclick" in h or h.endswith("//*.google.com")
+                              or h.endswith("//www.google.com")])
+
 
 if __name__ == "__main__":
     unittest.main()
