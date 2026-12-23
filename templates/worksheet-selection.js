@@ -13,6 +13,17 @@
   const pairIds = pair.dataset.items.split(' ');
   let pairHandoff = false;
 
+  // 只記動作本身，不送問題、原文、項目或勾選內容。每次開頁最多各一次。
+  let questionRecorded = false;
+  function recordQuestion() {
+    if (questionRecorded) return;
+    questionRecorded = true;
+    window.gtag?.('event', 'question_to_worksheet');
+  }
+  window.addEventListener('beforeprint', () => {
+    window.gtag?.('event', 'worksheet_print');
+  }, {once: true});
+
   function update() {
     const selected = new Set(choices.filter(choice => choice.checked).map(choice => choice.value));
     const showPair = pairHandoff && pairIds.every(id => selected.has(id));
@@ -100,6 +111,7 @@
     editor.value = text;
     editor.placeholder = '在這裡填寫回診問題';
     box.querySelector('.ws-carried-question').textContent = text;
+    if (text.trim()) recordQuestion();
     update();
     item.scrollIntoView();
     const heading = item.querySelector('h3');
@@ -142,6 +154,7 @@
     originalSheet.querySelector('.original-missing').hidden = !!ready;
     originalSheet.querySelector('.original-name').textContent = ready ? draft.name : '';
     originalSheet.querySelector('.original-question').textContent = ready ? draft.question : '';
+    if (ready) recordQuestion();
     originalSheet.querySelector('h1').focus();
   }
   originalSheet.querySelector('button').addEventListener('click', () => window.print());

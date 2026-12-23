@@ -284,15 +284,23 @@
       !query ? '' : count ? '找到 ' + count + ' 個項目' :
       !glucoseGuide.hidden ? '請依報告上的寫法選擇下方說明。' :
       '找不到符合的項目名稱。';
+    return Boolean(exactGuide || glucoseDetail || !dipstickMeaning.hidden || lipidGuide.querySelector('details[open]'));
+  }
+  // 只記「說明展開了」，不送查詢字、項目名稱或報告內容。每次開頁最多一次。
+  let foundRecorded = false;
+  function updateFromReader() {
+    if (!update() || foundRecorded) return;
+    foundRecorded = true;
+    window.gtag?.('event', 'report_item_found');
   }
   for (const button of panel.querySelectorAll('.query-examples button')) {
     button.addEventListener('click', () => {
       input.value = button.textContent;
-      update();
+      updateFromReader();
       input.focus();
     });
   }
-  input.addEventListener('input', update);
+  input.addEventListener('input', updateFromReader);
   input.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
     const confirm = linePanel.querySelector('a:not([hidden])');
