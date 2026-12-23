@@ -64,6 +64,7 @@
 - **2026-08-28 起 `published:true`、站已公開**（health.twtools.cc）。**部署是手動的**：合 main 不會自動上線，要在對齊 `origin/main` 的 checkout 上跑 build 五步（`build-articles` → `gen-indicator` → `gen-indicators-index` → `gen-worksheet` → `build-sitemap`）再 `wrangler deploy -c wrangler-health.jsonc`；驗收＝線上與本機產物逐檔 byte 比對（`verify-deploy.py`，首次部署 DNS 未傳播時改 `curl --resolve`），不看 HTTP 200。sites-dashboard 的部署新鮮度會在「合了沒部署」6 小時後出聲。
 - 有定時公開指南時，Wrangler 依 `config/guide-releases.json` 打包各期靜態站；Cloudflare Worker 按伺服器時間切換。首頁、指南、指標頁、RSS、sitemap 與 llms.txt 同時生效。驗正式站時以當期版本為準。重建與原稿取得方式見 README「部署」。
 - 觀測：GA4 `ga_id` 在 `config/site.json`（空字串＝不輸出 tag）；GSC sitemap 已提交；站群日報第 12 站。
+- 頁內行為事件（2026-12-24）只有三個，每次開頁最多各記一次：`report_item_found`（首頁查到項目、說明展開）、`question_to_worksheet`（問題帶進工作表）、`worksheet_print`（列印工作表）。**只送事件名，不帶任何自訂參數**：查詢字、項目名稱、數值、問題與原文都不送。指標頁的「數值定位」是讀者填健檢數值的地方，維持零外傳，不在旁邊掛監聽。要新增事件或參數，先問 Charlie，再改 `tests/test_page_events.py` 的清單。
 - 生成器跑兩次 SHA-256 必須全同（禁時間戳）。
 - **公開後改動要留痕，判準是頁面主張有沒有變，不是字元有沒有變**：主張的**強度**改變（「會失真」→「可能不適用」）、**數值**改變、**內容移除**，就在 `data/errata.json` 加一列（`was` 照舊頁抄、`now`、`reason`；有依據文件就附 `doc_id`＋`quote`，同樣受收據 gate；理由是「來源查無原文」的移除可以沒有 `doc_id`）。純粹補「是誰說的」、換更精確的機構全稱、體例統一、主詞或句型改寫而主張不變，不加列——這是 PR #25（整節重寫零列）與 PR #33（六處改動兩列）已經在用的判準（2026-09-10 Charlie 裁定寫回本條）。有勘誤的指標頁在第⑥段之後多一段「勘誤紀錄」，站級清單在 `/errata/`。☠️ 不是「改完再寫一段話說明」——沒有那一列，頁面上就不會有痕跡。
 - 個資：本站**不蒐集任何民眾健康資料**（個資法 §6 特種個資）。任何要民眾輸入數值的功能都是另一個產品決策，先過律師再動。
