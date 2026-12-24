@@ -2,6 +2,8 @@
 # CSP 允許本站自己的 inline CSS/JS，加上實際會用到的外部來源：Google Fonts 與 GA4。
 # connect-src 的 analytics.google.com 要單獨列：*.analytics.google.com 只含子網域，不含它本身，
 # 少了它 GA4 會被擋。廣告用的主機（doubleclick、google.com）刻意不列。
+# script-src 的 static.cloudflareinsights.com 是 Cloudflare 自動注入的流量統計腳本
+# （2026-12-24 Charlie「健檢放行全站」）；資料送回本站 /cdn-cgi/rum，connect-src 'self' 已涵蓋。
 # 圖片為自架檔案與 data: URI。script-src 需要 'unsafe-inline' 是因為頁面用了
 # inline <script>（主題切換、GA 片段）；JS 端的逸出處理是互補的 XSS 防線。
 /*
@@ -10,7 +12,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com; upgrade-insecure-requests
 
 # 共用 CSS 檔名含內容 hash，改內容必換檔名 → 可以放心長快取。
 /assets/*
