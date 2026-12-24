@@ -81,6 +81,17 @@ class PageEvents(unittest.TestCase):
         self.assertEqual([], [h for h in hosts if "doubleclick" in h or h.endswith("//*.google.com")
                               or h.endswith("//www.google.com")])
 
+    def test_csp_external_script_hosts_are_exactly_the_approved_ones(self):
+        """外部腳本能讀到頁面內容，所以白名單整份釘住；要再加主機先問 Charlie。"""
+        text = (ROOT / "public-health/_headers").read_text(encoding="utf-8")
+        policies = re.findall(r"(?m)^\s+Content-Security-Policy:(.*)$", text)
+        self.assertEqual(1, len(policies))
+        hosts = re.search(r"script-src ([^;]+);", policies[0])[1].split()
+        self.assertEqual(
+            {"'self'", "'unsafe-inline'", "https://www.googletagmanager.com",
+             "https://*.googletagmanager.com", "https://static.cloudflareinsights.com"},
+            set(hosts))
+
 
 if __name__ == "__main__":
     unittest.main()
