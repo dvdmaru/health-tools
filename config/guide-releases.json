@@ -46,6 +46,11 @@
       "sha256": "d09efe6b26a39026545a08d3461b34a0b7e96120c2ab3c84e9a5a92024e4efee"
     },
     {
+      "slug": "blood-pressure-normal-range",
+      "at": "2026-12-28T10:30:00+08:00",
+      "sha256": "5a088419f80220e2549158a3e51b29c341541b65222f97a153a5488f44745d0a"
+    },
+    {
       "slug": "metabolic-syndrome-five-items",
       "at": "2026-12-30T10:30:00+08:00",
       "sha256": "00b69fbd66e92a9e817661acd5663dbffe324ad3cc838d48d8abf9420ce4784e"
